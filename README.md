@@ -2,14 +2,16 @@
 
 A drop-in help and feedback chat for any web app, plus a Discord community and support inbox behind it. Users write one message. An assistant answers from your docs, and every conversation shows up in your team's Discord, where a reply goes straight back to the user in the app.
 
+**Live demo:** [wicketchat.com/demo](https://wicketchat.com/demo) — try the widget as a visitor or signed-in customer, or connect it to Claude Code via MCP.
+
+![Wicket live demo showing a bug report with docs link, recent activity trail, and filed ticket](docs/hosted-demo/demo-customer-report.png)
+
 - **One script tag** adds a chat button to your app. It captures the page, app version and recent console errors, so reports arrive with context.
 - **Answers from your docs.** It indexes any GitHub repo of Markdown or MDX (GitBook Git Sync, Docusaurus, Mintlify, ...), or any hosted docs site by its sitemap, and links the exact section.
 - **Discord as the inbox and community.** Each in-app conversation becomes a private forum post that your team answers from Discord. The same assistant can also answer new questions in your public `#help` forum.
 - **Hands off to a person** when the user asks, is frustrated, or the docs don't cover it, and pings a role you choose.
 - **Cheap to run.** One Node process with SQLite. The assistant runs through the Vercel AI Gateway or Anthropic directly, and it's optional: without a key, every chat goes straight to the team.
-
 - **Works from AI tools.** Wicket is also an MCP server, so people can search your docs, file bugs and check on them from Claude Code, Claude Desktop or Cursor. See [MCP server](#mcp-server).
-
 - **Everyone hears back.** With a tracker set up, the assistant logs bugs, ideas and docs gaps itself. A repeat report becomes another report on the ticket that already exists, not a new one. Everyone who reported it gets a message in their chat (and by email if they're away) when it's fixed, and for ideas, when the team plans it or decides not to.
 
 ## Run the demo (no keys needed)
