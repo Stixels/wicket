@@ -1,0 +1,3 @@
+# The hosted demo is gone; send old links to the page.
+/demo    /  302
+/demo/*  /  302

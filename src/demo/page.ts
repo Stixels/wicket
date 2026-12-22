@@ -37,9 +37,9 @@ Wicket.init({
 </script>`;
 }
 
-/** The marketing page with the live widget, and its demo links pointing at this server. */
+/** The marketing page with the live widget, and its first button opening this server's demo. */
 export function withSiteWidget(html: string): string {
-  const linked = html.replaceAll('href="https://wicketchat.com/demo"', 'href="/demo"');
+  const linked = html.replace('href="#start">Set it up</a>\n          <a', 'href="/demo">Try the live demo</a>\n          <a');
   return linked.includes("</body>") ? linked.replace("</body>", `${siteWidget()}\n</body>`) : linked + siteWidget();
 }
 
@@ -52,57 +52,45 @@ export function demoPage(mode: DemoMode, info: DemoPageInfo): string {
   const minutes = `${info.advanceMinutes} minute${info.advanceMinutes === 1 ? "" : "s"}`;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#105040">
 <title>Wicket live demo</title>
 <meta name="description" content="Try Wicket live: a support chat answering from real docs with Claude, logging bugs and ideas, and telling each person when they ship.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Hammersmith+One&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#09090b;--panel:#111115;--card:#141419;--card2:#18181d;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
---text:#ededf2;--muted:#9a9aa6;--dim:#686874;--acc:#4f46e5;--acc-hi:#8b85ff;--green:#22c55e;--amber:#f5a524;
---serif:"Instrument Serif",ui-serif,Georgia,serif;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
---mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;color-scheme:dark}
+:root{--wall:#105040;--brass:#ffcf66;--stone:#eef1ee;--bg:#fff;--card:#dcebe2;--rule:#d3ded8;
+--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='208' height='88'%3E%3Crect width='208' height='88' fill='%230c4034'/%3E%3Crect x='1' y='1' width='102' height='42' fill='%23105040'/%3E%3Crect x='105' y='1' width='102' height='42' fill='%23125443'/%3E%3Crect x='-51' y='45' width='102' height='42' fill='%23105141'/%3E%3Crect x='53' y='45' width='102' height='42' fill='%230f4d3e'/%3E%3Crect x='157' y='45' width='102' height='42' fill='%23105141'/%3E%3Cg fill='%23fff' fill-opacity='.055'%3E%3Crect x='1' y='1' width='102' height='2'/%3E%3Crect x='105' y='1' width='102' height='2'/%3E%3Crect x='-51' y='45' width='102' height='2'/%3E%3Crect x='53' y='45' width='102' height='2'/%3E%3Crect x='157' y='45' width='102' height='2'/%3E%3C/g%3E%3C/svg%3E");
+
+--text:#0e2720;--muted:#4a5f57;--acc:#4f46e5;--green:#22c55e;--amber:#f5a524;
+--disp:"Hammersmith One","Gill Sans",Cabin,sans-serif;--sans:Cabin,"Gill Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;left:50%;top:-320px;width:1200px;height:760px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(79,70,229,.28),transparent);pointer-events:none;z-index:-1}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+.hall :focus-visible{outline-color:var(--brass)}
 a{color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-/* The site's nav (site/index.html), so /demo reads as the same site. */
-.site-nav{position:sticky;top:0;z-index:50;background:rgba(9,9,11,.72);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px);border-bottom:1px solid var(--line)}
-.site-nav .wrap{display:flex;align-items:center;height:64px;gap:28px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:650;font-size:17px;letter-spacing:-.02em;text-decoration:none}
-.nav-links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--muted)}
-.nav-links a{text-decoration:none;transition:color .2s}
-.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
-.nav-gh{color:var(--muted);display:grid;place-items:center;width:36px;height:36px;border-radius:10px;transition:color .2s,background .2s}
-.nav-gh:hover{color:var(--text);background:rgba(255,255,255,.06)}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;background:#f4f4f7;color:#0b0b0f;box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 10px 30px -10px rgba(139,133,255,.6)}
-.btn:hover{background:#fff}
-@media (max-width:760px){.nav-links{display:none}.nav-gh{margin-left:auto}}
-.orb{--s:28px;display:inline-block;position:relative;width:var(--s);height:var(--s);border-radius:50%;flex:none;isolation:isolate;font-size:var(--s)}
-.orb .sw{position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:-2}
-.orb .sw::before{content:"";position:absolute;inset:-35%;filter:blur(2px);background:conic-gradient(from 0deg,var(--acc),color-mix(in srgb,var(--acc) 50%,white),var(--acc),color-mix(in srgb,var(--acc) 60%,black),var(--acc));animation:spin 8s linear infinite}
-.orb::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),transparent 48%)}
-.orb .eyes{display:flex;align-items:center;justify-content:center;width:100%;height:100%;animation:look 9s infinite ease-in-out}
-.orb .eyes i{width:.12em;height:.2em;margin:0 .06em;border-radius:999px;background:#fff;animation:blink 4.6s infinite}
-.orb .eyes i:nth-child(3){width:0;margin:0;opacity:0}
-@keyframes spin{to{transform:rotate(1turn)}}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
-@keyframes look{0%,30%,100%{transform:translate(0,0)}36%,52%{transform:translate(.08em,-.03em)}60%,78%{transform:translate(-.08em,.02em)}}
-@media (prefers-reduced-motion:reduce){.orb .sw::before,.orb .eyes,.orb .eyes i{animation:none}}
-.head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding:32px 0 24px}
-h1{margin:0;font-size:clamp(32px,4.4vw,48px);font-weight:640;letter-spacing:-.035em;line-height:1.05}
-h1 .serif{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.08em}
-.head p{margin:12px 0 0;color:var(--muted);max-width:620px}
-.view-as{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px;text-align:right}
-.seg{display:flex;gap:6px;justify-content:flex-end}
-.seg a{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line);transition:color .2s,background .2s,box-shadow .2s}
-.seg a:hover{color:var(--text)}
-.seg a[aria-current]{color:var(--text);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--line2)}
-.who{margin-top:8px;font-size:13px;color:var(--dim);text-align:right}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding-bottom:120px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+/* The site's tiled hall, counter and nav (site/index.html), so /demo reads as the same site. */
+.hall{color:#fff;background:var(--wall) var(--tile) 50% 0}
+.counter{height:30px;background:linear-gradient(180deg,#fff 0 5px,var(--stone) 5px 22px,#c3cbc6 22px)}
+.site-nav .wrap{display:flex;align-items:center;gap:30px;height:76px;font-weight:600}
+.logo{display:flex;align-items:center;gap:11px;font:28px var(--disp);letter-spacing:-.02em;text-decoration:none}
+.logo svg{display:block;width:38px;height:38px}
+.nav-links{display:flex;gap:28px;margin-left:auto}
+.nav-links a{text-decoration:none;padding:8px 0}
+.nav-links a:hover,.nav-links a[aria-current]{text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:3px;text-underline-offset:7px}
+.head{display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:end;padding-top:28px;padding-bottom:44px}
+h1{margin:0;font:700 clamp(40px,5vw,64px)/1 var(--sans);letter-spacing:-.036em}
+.head p{margin:16px 0 0;color:#d3e7dd;max-width:62ch;font-size:17px}
+.view-as{font-weight:700;margin-bottom:10px}
+.seg{display:inline-flex;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.seg a{display:inline-flex;align-items:center;height:48px;padding:0 20px;text-decoration:none;font-weight:600;white-space:nowrap}
+.seg a:hover{background:rgba(255,255,255,.14)}
+.seg a[aria-current]{background:#fff;color:var(--wall)}
+.who{margin-top:10px;font-size:16px;color:#d3e7dd}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;padding-top:40px;padding-bottom:120px}
 /* The stand-in app */
-.app{border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#121218,#0c0c10);box-shadow:inset 0 0 0 1px var(--line2),0 40px 100px -40px rgba(0,0,0,.9);display:grid;grid-template-columns:200px 1fr;min-height:520px}
+.app{--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);--text:#ededf2;--muted:#a4a4b0;--dim:#8a8a98;color:var(--text);color-scheme:dark;align-self:start;font-size:15px;line-height:1.55;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#121218,#0c0c10);box-shadow:inset 0 0 0 1px var(--line2),0 28px 50px -30px rgba(6,37,29,.5);display:grid;grid-template-columns:200px 1fr;min-height:520px}
 .side{border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:14px;color:#d6d6de;margin:0 6px 16px}
 .brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#dd3333,#7a1b1b)}
@@ -123,10 +111,10 @@ h1 .serif{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1
 .stat span{display:block;font-size:12px;color:var(--dim)}
 .stat b{font-size:24px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
-button,.clue{font:600 14px var(--sans);height:40px;border-radius:10px;border:0;padding:0 16px;color:var(--text);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line2);cursor:pointer}
-button:hover{background:rgba(255,255,255,.1)}
-button.primary{background:#dd3333;box-shadow:none;color:#fff}
-button.primary:hover{background:#e84545}
+.app button,.clue{font:600 14px var(--sans);height:40px;border-radius:10px;border:0;padding:0 16px;color:var(--text);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line2);cursor:pointer}
+.app button:hover{background:rgba(255,255,255,.1)}
+.app button.primary{background:#dd3333;box-shadow:none;color:#fff}
+.app button.primary:hover{background:#e84545}
 .clue{flex:1;min-width:180px;font-weight:400;cursor:text}
 .clue::placeholder{color:var(--dim)}
 .puzzles{border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
@@ -136,41 +124,39 @@ button.primary:hover{background:#e84545}
 .puzzles .done{color:#d6d6de}
 /* The explainer */
 .notes{display:flex;flex-direction:column;gap:16px}
-.card{border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:20px}
-.card h3{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-hi)}
-.card p,.card li{color:var(--muted);font-size:14px;margin:0}
+.card{background:var(--card);padding:24px}
+.card h3{margin:0 0 10px;font:700 21px/1.25 var(--sans);letter-spacing:-.018em}
+.card p,.card li{color:var(--muted);font-size:16px;margin:0}
 .card ul{margin:0;padding-left:18px;display:grid;gap:8px}
-.card b{color:var(--text);font-weight:600}
-.card code{font:12.5px var(--mono);background:rgba(255,255,255,.06);padding:1px 5px;border-radius:5px;color:#d4d4dc}
-.card pre{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px var(--line);font:12px/1.5 var(--mono);color:#d4d4dc;white-space:pre-wrap;word-break:break-all;max-height:160px;overflow:auto}
-.card .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.card .row button{height:34px;font-size:13px}
+.card b{color:var(--text);font-weight:650}
+.card pre{margin:12px 0 0;padding:12px 14px;background:#0e2720;font:12.5px/1.55 var(--mono);color:#e8f1ec;white-space:pre-wrap;word-break:break-all;max-height:160px;overflow:auto}
+.card .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.card .row button{height:42px;padding:0 18px;border:0;border-radius:4px;font:700 16px var(--sans);background:var(--brass);color:var(--text);cursor:pointer}
+.card .row button:hover{background:#ffdf94}
 #mcp-check:empty{display:none}
 #mcp-check{margin-top:10px}
-.warn{border-radius:14px;padding:12px 14px;font-size:13.5px;background:color-mix(in srgb,var(--amber) 12%,transparent);color:#f7c46b;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--amber) 30%,transparent)}
-@media (max-width:960px){.grid{grid-template-columns:1fr}.head{grid-template-columns:1fr}.who,.view-as{text-align:left}.seg{justify-content:flex-start}}
+.warn{border-radius:14px;padding:12px 16px;font-size:15px;background:#fff3cd;color:#6b4a00;box-shadow:inset 0 0 0 1.5px #f0d98c}
+@media (max-width:960px){.grid{grid-template-columns:1fr}.head{grid-template-columns:1fr}}
+@media (max-width:860px){.wrap{padding-left:20px;padding-right:20px}.site-nav .wrap{height:72px}.nav-links a:not(.keep){display:none}}
 @media (max-width:640px){.app{grid-template-columns:1fr}.side{display:none}.panels{grid-template-columns:1fr 1fr}.main{padding:20px 16px}.seg a{padding:8px 12px}}
 </style>
 </head><body>
+<div class="hall">
 <header class="site-nav">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Wicket home"><span class="orb" aria-hidden="true"><span class="sw"></span><span class="eyes"><i></i><i></i><i></i></span></span>Wicket</a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="/#demo">Product</a>
+    <a class="logo" href="/" aria-label="Wicket home"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 31V17a15 15 0 0 1 30 0v14z" fill="#f3f7f2"/><path d="M7.500 30V17a10.500 10.500 0 0 1 21 0v13z" fill="#ffd980"/><circle cx="18" cy="23" r="8" fill="#4f46e5"/><rect x="14" y="20" width="2.6" height="5" rx="1.3" fill="#fff"/><rect x="19.4" y="20" width="2.6" height="5" rx="1.3" fill="#fff"/><rect y="29" width="36" height="5" fill="#f3f7f2"/></svg>Wicket</a>
+    <nav class="nav-links" aria-label="Main">
       <a href="/#how">How it works</a>
-      <a href="/#hear-back">Hear back</a>
       <a href="/#features">Features</a>
+      <a href="/#start">Set it up</a>
       <a href="/#faq">FAQ</a>
-      <a href="/demo" aria-current="page">Live demo</a>
+      <a class="keep" href="${REPO_URL}">GitHub</a>
     </nav>
-    <a class="nav-gh" href="${REPO_URL}" aria-label="Wicket on GitHub"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
-    <a class="btn" href="/#start">Get started</a>
   </div>
 </header>
-<main class="wrap">
-  <div class="head">
+  <div class="wrap head">
     <div>
-      <h1>Wicket, <span class="serif">running live</span></h1>
+      <h1>Wicket, running live</h1>
       <p>This page plays an escape-room venue's software. The chat in the corner is the real Wicket server, answering from the Escape Director docs. Switch between an anonymous visitor and a signed-in customer to see what each gets.</p>
     </div>
     <div>
@@ -179,6 +165,9 @@ button.primary:hover{background:#e84545}
       <div class="who">${customer ? `Signed in as <b>${DEMO_USER.name}</b>, ${DEMO_USER.role} at ${DEMO_USER.venue}` : "Not signed in"}</div>
     </div>
   </div>
+  <div class="counter"></div>
+</div>
+<main class="wrap">
   <div class="grid">
     <section class="app" aria-label="Stand-in escape room software">
       <aside class="side">
@@ -275,7 +264,7 @@ function mcpCard(): string {
         <div class="row"><button id="mcp-get">Get a command</button></div>
         <pre id="mcp-cmd" hidden></pre>
         <div class="row"><button id="mcp-copy" hidden>Copy</button></div>
-        <p id="mcp-note" style="margin-top:10px;font-size:13px" hidden>The token lasts a day. It only works on this demo.</p>
+        <p id="mcp-note" style="margin-top:10px" hidden>The token lasts a day. It only works on this demo.</p>
       </div>`;
 }
 
@@ -300,7 +289,7 @@ function mcpScript(siteKey: string): string {
     get.disabled = true;
     var box = document.getElementById("mcp-check");
     box.innerHTML = "";
-    turnstile.render(box, { sitekey: ${json(siteKey)}, theme: "dark", callback: function (t) { box.innerHTML = ""; fetchToken(t); }, "error-callback": function () { get.disabled = false; } });
+    turnstile.render(box, { sitekey: ${json(siteKey)}, theme: "light", callback: function (t) { box.innerHTML = ""; fetchToken(t); }, "error-callback": function () { get.disabled = false; } });
   };
   copy.onclick = function () { navigator.clipboard.writeText(pre.textContent).then(function () { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy"; }, 1500); }); };
 })();

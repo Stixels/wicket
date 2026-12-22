@@ -1,4 +1,4 @@
-# The public demo at wicketchat.com. Run with DEMO=true and WICKET_CONFIG=config/demo.yaml.
+# A public demo you can host. Run with DEMO=true and WICKET_CONFIG=config/demo.yaml.
 # See "Hosted demo" in the README. With DEMO=true, Wicket refuses to start with app tools,
 # announcements or the Discord help forum here, as well as with any tracker, Discord or email keys.
 

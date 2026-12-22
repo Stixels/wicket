@@ -8,19 +8,5 @@
   "repository": {
     "url": "https://github.com/Stixels/wicket",
     "source": "github"
-  },
-  "remotes": [
-    {
-      "type": "streamable-http",
-      "url": "https://wicketchat.com/mcp",
-      "headers": [
-        {
-          "name": "Authorization",
-          "description": "Bearer token for the live demo. Get one at https://wicketchat.com/demo (Try it from Claude Code). It lasts a day.",
-          "isRequired": true,
-          "isSecret": true
-        }
-      ]
-    }
-  ]
+  }
 }
