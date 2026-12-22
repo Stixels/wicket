@@ -281,7 +281,7 @@ Keep it to one replica. SQLite and the Discord connection expect a single instan
 
 ## The website
 
-[wicketchat.com](https://wicketchat.com) is the `site/` folder, hosted as a static Railway Website: no server, no database, no build step. `site/_redirects` and `site/_headers` set its redirects and headers, and `site/404.html` is its not-found page. Preview it with `npx serve site`.
+[wicketchat.com](https://wicketchat.com) is the `site/` folder, hosted as a static Railway Website: no server, no database, no build step. Its Railway service uses `/site` as the root directory and `/railway.site.json` as the config file, because `railway.json` is for the server. `site/_redirects` and `site/_headers` set its redirects and headers, and `site/404.html` is its not-found page. Preview it with `npx serve site`.
 
 A Wicket server also serves `site/index.html` at `/`, unless `SITE=false`.
 
