@@ -167,17 +167,16 @@ describe("demo pages", () => {
     // Only /demo with "Signed-in customer" picked signs anyone in; the site's widget is a visitor.
     expect(home).not.toContain("/api/demo/token");
     expect(home).toContain('href="/demo"');
-    expect(home).not.toContain("https://wicketchat.com/demo");
     // The page is cached: later visits get the same single widget, not one more each time.
     await app.request("/");
     const again = await (await app.request("/")).text();
     expect(again.match(/<script src="\/widget\.js">/g)).toHaveLength(1);
   });
 
-  it("links the live demo from the site without loading the widget outside demo mode", async () => {
+  it("serves a site that needs no server: no demo link and no widget outside demo mode", async () => {
     const { app } = setup([], { demo: false });
     const home = await (await app.request("/")).text();
-    expect(home).toContain('href="https://wicketchat.com/demo"');
+    expect(home).not.toMatch(/href="[^"]*\/demo"/);
     expect(home).not.toMatch(/<script[^>]+src="\/widget\.js"/);
   });
 });

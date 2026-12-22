@@ -2,9 +2,9 @@
 
 A drop-in help and feedback chat for any web app, plus a Discord community and support inbox behind it. Users write one message. An assistant answers from your docs, and every conversation shows up in your team's Discord, where a reply goes straight back to the user in the app.
 
-**Live demo:** [wicketchat.com/demo](https://wicketchat.com/demo) — try the widget as a visitor or signed-in customer, or connect it to Claude Code via MCP.
+**See it:** [wicketchat.com](https://wicketchat.com) shows how it works. To try it for real, [run the demo](#run-the-demo-no-keys-needed) on your computer.
 
-![Wicket live demo showing a bug report with docs link, recent activity trail, and filed ticket](docs/hosted-demo/demo-customer-report.png)
+![Wicket showing a bug report with docs link, recent activity trail, and filed ticket](docs/hosted-demo/demo-customer-report.png)
 
 - **One script tag** adds a chat button to your app. It captures the page, app version and recent console errors, so reports arrive with context.
 - **Answers from your docs.** It indexes any GitHub repo of Markdown or MDX (GitBook Git Sync, Docusaurus, Mintlify, ...), or any hosted docs site by its sitemap, and links the exact section.
@@ -241,9 +241,9 @@ Claude Desktop's config file takes local servers, so bridge it with [`mcp-remote
 }
 ```
 
-### Try it on the demo
+### Try it on a hosted demo
 
-[wicketchat.com/demo](https://wicketchat.com/demo) has a **Try it from Claude Code** card. It runs the bot check, then gives you a `claude mcp add` command with a day-long token for Sam, the demo customer. Then ask Claude Code something like "search the Escape Director docs for adding a clue", "report a bug: the clue counter doesn't go up after I send a clue", or "check on my reports". Reports go to the demo tracker and move on after a few minutes, like in the widget, and they show up in the widget's history in the same browser.
+If you [host the demo](#host-a-public-demo) with `MCP=true`, its `/demo` page has a **Try it from Claude Code** card. It runs the bot check, then gives you a `claude mcp add` command with a day-long token for Sam, the demo customer. Then ask Claude Code something like "search the Escape Director docs for adding a clue", "report a bug: the clue counter doesn't go up after I send a clue", or "check on my reports". Reports go to the demo tracker and move on after a few minutes, like in the widget, and they show up in the widget's history in the same browser.
 
 ### Over stdio
 
@@ -279,14 +279,20 @@ It speaks both protocol revisions too. It uses the same settings, database and t
 
 Keep it to one replica. SQLite and the Discord connection expect a single instance.
 
-## Hosted demo
+## The website
 
-The public demo at [wicketchat.com](https://wicketchat.com) is a separate Wicket service with `DEMO=true`. It runs the real server and real assistant, but nothing it does can reach a real team, tracker or inbox:
+[wicketchat.com](https://wicketchat.com) is the `site/` folder, hosted as a static Railway Website: no server, no database, no build step. `site/_redirects` and `site/_headers` set its redirects and headers, and `site/404.html` is its not-found page. Preview it with `npx serve site`.
+
+A Wicket server also serves `site/index.html` at `/`, unless `SITE=false`.
+
+## Host a public demo
+
+You can host a public demo as a separate Wicket service with `DEMO=true`. It runs the real server and real assistant, but nothing it does can reach a real team, tracker or inbox:
 
 - **`/`** is the marketing site with the live widget, as a visitor. Nobody is signed in anywhere except `/demo` with **Signed-in customer** picked.
 - **`/demo`** plays an escape-room app, with a **Visitor / Signed-in customer** switch. Visitors get docs answers only. The customer is Sam, Owner at Treehouse Escapes, signed in by the page's own `POST /api/demo/token`. Each browser gets its own id in a cookie, so nobody sees anyone else's chats. The endpoint only exists with `DEMO=true` and only signs that one user.
 - **Tickets** go to a demo tracker kept in the service's SQLite. Duplicate search only covers the backlog in `config/demo.yaml`, so one visitor's ticket titles never show up in another visitor's chat. A few minutes after a report (`demo.advanceMinutes`), the ticket moves on (bugs to Fixed, ideas to Planned) and a reply labeled as simulated arrives in the chat.
-- **MCP:** `/demo` hands out a token for Claude Code after the bot check (`POST /api/demo/mcp-token`), for the same Sam as that browser's chats. It lasts a day, and only these tokens open the demo's `/mcp`: the widget's own token comes without a bot check, so it doesn't. A report filed over MCP doesn't get assistant answers in its chat, since no bot check opened it. `/mcp` files to the same demo tracker, so it can't reach a real one either. See [Try it on the demo](#try-it-on-the-demo).
+- **MCP:** `/demo` hands out a token for Claude Code after the bot check (`POST /api/demo/mcp-token`), for the same Sam as that browser's chats. It lasts a day, and only these tokens open the demo's `/mcp`: the widget's own token comes without a bot check, so it doesn't. A report filed over MCP doesn't get assistant answers in its chat, since no bot check opened it. `/mcp` files to the same demo tracker, so it can't reach a real one either. See [Try it on a hosted demo](#try-it-on-a-hosted-demo).
 - **Handoffs** don't go anywhere. The chat says that in a real install this goes to the team's Discord inbox.
 - **Limits:** everyone shares one monthly AI budget (`budgets.monthlyTotal`, $3). When it's spent, the chat says so and still links plain docs search results. Every chat passes a Turnstile bot check, signed in or not. Messages are capped in length and per chat, and both messages and chats are capped per IP per hour (`demo:` in `config/demo.yaml`). Attachments and the playground are off.
 
