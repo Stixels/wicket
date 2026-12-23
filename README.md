@@ -4,7 +4,7 @@ A drop-in help and feedback chat for any web app, plus a Discord community and s
 
 **See it:** [wicketchat.com](https://wicketchat.com) shows how it works. To try it for real, [run the demo](#run-the-demo-no-keys-needed) on your computer.
 
-![Wicket showing a bug report with docs link, recent activity trail, and filed ticket](docs/hosted-demo/demo-customer-report.png)
+[![A line of round, colorful people waiting at the Wicket kiosk. The first asks how to export a PDF, and the sign says it was answered from your docs. Others leave with tickets that say Fixed and Refunded.](docs/readme.png)](https://wicketchat.com)
 
 - **One script tag** adds a chat button to your app. It captures the page, app version and recent console errors, so reports arrive with context.
 - **Answers from your docs.** It indexes any GitHub repo of Markdown or MDX (GitBook Git Sync, Docusaurus, Mintlify, ...), or any hosted docs site by its sitemap, and links the exact section.
