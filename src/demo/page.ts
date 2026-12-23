@@ -39,7 +39,7 @@ Wicket.init({
 
 /** The marketing page with the live widget, and its first button opening this server's demo. */
 export function withSiteWidget(html: string): string {
-  const linked = html.replace('href="#start">Set it up</a>\n          <a', 'href="/demo">Try the live demo</a>\n          <a');
+  const linked = html.replace('href="#start">Set it up</a><a class="btn o"', 'href="/demo">Try the live demo</a><a class="btn o"');
   return linked.includes("</body>") ? linked.replace("</body>", `${siteWidget()}\n</body>`) : linked + siteWidget();
 }
 
@@ -52,45 +52,41 @@ export function demoPage(mode: DemoMode, info: DemoPageInfo): string {
   const minutes = `${info.advanceMinutes} minute${info.advanceMinutes === 1 ? "" : "s"}`;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light"><meta name="theme-color" content="#105040">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#ffc62b">
 <title>Wicket live demo</title>
 <meta name="description" content="Try Wicket live: a support chat answering from real docs with Claude, logging bugs and ideas, and telling each person when they ship.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Hammersmith+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Rethink+Sans:wght@400..800&display=swap" rel="stylesheet">
 <style>
-:root{--wall:#105040;--brass:#ffcf66;--stone:#eef1ee;--bg:#fff;--card:#dcebe2;--rule:#d3ded8;
---tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='208' height='88'%3E%3Crect width='208' height='88' fill='%230c4034'/%3E%3Crect x='1' y='1' width='102' height='42' fill='%23105040'/%3E%3Crect x='105' y='1' width='102' height='42' fill='%23125443'/%3E%3Crect x='-51' y='45' width='102' height='42' fill='%23105141'/%3E%3Crect x='53' y='45' width='102' height='42' fill='%230f4d3e'/%3E%3Crect x='157' y='45' width='102' height='42' fill='%23105141'/%3E%3Cg fill='%23fff' fill-opacity='.055'%3E%3Crect x='1' y='1' width='102' height='2'/%3E%3Crect x='105' y='1' width='102' height='2'/%3E%3Crect x='-51' y='45' width='102' height='2'/%3E%3Crect x='53' y='45' width='102' height='2'/%3E%3Crect x='157' y='45' width='102' height='2'/%3E%3C/g%3E%3C/svg%3E");
-
---text:#0e2720;--muted:#4a5f57;--acc:#4f46e5;--green:#22c55e;--amber:#f5a524;
---disp:"Hammersmith One","Gill Sans",Cabin,sans-serif;--sans:Cabin,"Gill Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+:root{--sun:#ffc62b;--bg:#fff;--card:#f3f0fb;
+--text:#1b1340;--muted:#4b4469;--acc:#4f46e5;--green:#22c55e;--amber:#f5a524;
+--disp:"Bagel Fat One","Arial Rounded MT Bold",sans-serif;--sans:"Rethink Sans",ui-sans-serif,system-ui,sans-serif;
 --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
-.hall :focus-visible{outline-color:var(--brass)}
 a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
-/* The site's tiled hall, counter and nav (site/index.html), so /demo reads as the same site. */
-.hall{color:#fff;background:var(--wall) var(--tile) 50% 0}
-.counter{height:30px;background:linear-gradient(180deg,#fff 0 5px,var(--stone) 5px 22px,#c3cbc6 22px)}
+/* The site's yellow street, logo and nav (site/index.html), so /demo reads as the same site. */
+.hall{background:var(--sun)}
 .site-nav .wrap{display:flex;align-items:center;gap:30px;height:76px;font-weight:600}
-.logo{display:flex;align-items:center;gap:11px;font:28px var(--disp);letter-spacing:-.02em;text-decoration:none}
-.logo svg{display:block;width:38px;height:38px}
+.logo{display:flex;align-items:center;gap:12px;font:400 34px var(--disp);letter-spacing:-.015em;text-decoration:none}
+.logo svg{display:block;width:40px;height:40px}
 .nav-links{display:flex;gap:28px;margin-left:auto}
 .nav-links a{text-decoration:none;padding:8px 0}
-.nav-links a:hover,.nav-links a[aria-current]{text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:3px;text-underline-offset:7px}
+.nav-links a:hover,.nav-links a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .head{display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:end;padding-top:28px;padding-bottom:44px}
-h1{margin:0;font:700 clamp(40px,5vw,64px)/1 var(--sans);letter-spacing:-.036em}
-.head p{margin:16px 0 0;color:#d3e7dd;max-width:62ch;font-size:17px}
+h1{margin:0;font:400 clamp(44px,6vw,80px)/.95 var(--disp);letter-spacing:-.015em}
+.head p{margin:16px 0 0;max-width:62ch;font-size:17px}
 .view-as{font-weight:700;margin-bottom:10px}
-.seg{display:inline-flex;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
-.seg a{display:inline-flex;align-items:center;height:48px;padding:0 20px;text-decoration:none;font-weight:600;white-space:nowrap}
-.seg a:hover{background:rgba(255,255,255,.14)}
-.seg a[aria-current]{background:#fff;color:var(--wall)}
-.who{margin-top:10px;font-size:16px;color:#d3e7dd}
+.seg{display:inline-flex;border-radius:29px;padding:5px;background:#fff}
+.seg a{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:24px;text-decoration:none;font-weight:700;white-space:nowrap}
+.seg a:hover{background:#ece9f5}
+.seg a[aria-current]{background:var(--text);color:#fff}
+.who{margin-top:10px;font-size:16px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;padding-top:40px;padding-bottom:120px}
 /* The stand-in app */
-.app{--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);--text:#ededf2;--muted:#a4a4b0;--dim:#8a8a98;color:var(--text);color-scheme:dark;align-self:start;font-size:15px;line-height:1.55;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#121218,#0c0c10);box-shadow:inset 0 0 0 1px var(--line2),0 28px 50px -30px rgba(6,37,29,.5);display:grid;grid-template-columns:200px 1fr;min-height:520px}
+.app{--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);--text:#ededf2;--muted:#a4a4b0;--dim:#8a8a98;color:var(--text);color-scheme:dark;align-self:start;font-size:15px;line-height:1.55;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#121218,#0c0c10);box-shadow:inset 0 0 0 1px var(--line2),0 28px 50px -30px rgba(27,19,64,.5);display:grid;grid-template-columns:200px 1fr;min-height:520px}
 .side{border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:14px;color:#d6d6de;margin:0 6px 16px}
 .brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#dd3333,#7a1b1b)}
@@ -124,15 +120,15 @@ h1{margin:0;font:700 clamp(40px,5vw,64px)/1 var(--sans);letter-spacing:-.036em}
 .puzzles .done{color:#d6d6de}
 /* The explainer */
 .notes{display:flex;flex-direction:column;gap:16px}
-.card{background:var(--card);padding:24px}
-.card h3{margin:0 0 10px;font:700 21px/1.25 var(--sans);letter-spacing:-.018em}
+.card{background:var(--card);padding:24px;border-radius:22px}
+.card h3{margin:0 0 10px;font:400 24px/1.15 var(--disp)}
 .card p,.card li{color:var(--muted);font-size:16px;margin:0}
 .card ul{margin:0;padding-left:18px;display:grid;gap:8px}
 .card b{color:var(--text);font-weight:650}
-.card pre{margin:12px 0 0;padding:12px 14px;background:#0e2720;font:12.5px/1.55 var(--mono);color:#e8f1ec;white-space:pre-wrap;word-break:break-all;max-height:160px;overflow:auto}
+.card pre{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--text);font:12.5px/1.55 var(--mono);color:#e9e4ff;white-space:pre-wrap;word-break:break-all;max-height:160px;overflow:auto}
 .card .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.card .row button{height:42px;padding:0 18px;border:0;border-radius:4px;font:700 16px var(--sans);background:var(--brass);color:var(--text);cursor:pointer}
-.card .row button:hover{background:#ffdf94}
+.card .row button{height:42px;padding:0 18px;border:0;border-radius:21px;font:700 16px var(--sans);background:var(--sun);color:var(--text);cursor:pointer}
+.card .row button:hover{background:#ffd968}
 #mcp-check:empty{display:none}
 #mcp-check{margin-top:10px}
 .warn{border-radius:14px;padding:12px 16px;font-size:15px;background:#fff3cd;color:#6b4a00;box-shadow:inset 0 0 0 1.5px #f0d98c}
@@ -144,12 +140,12 @@ h1{margin:0;font:700 clamp(40px,5vw,64px)/1 var(--sans);letter-spacing:-.036em}
 <div class="hall">
 <header class="site-nav">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Wicket home"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 31V17a15 15 0 0 1 30 0v14z" fill="#f3f7f2"/><path d="M7.500 30V17a10.500 10.500 0 0 1 21 0v13z" fill="#ffd980"/><circle cx="18" cy="23" r="8" fill="#4f46e5"/><rect x="14" y="20" width="2.6" height="5" rx="1.3" fill="#fff"/><rect x="19.4" y="20" width="2.6" height="5" rx="1.3" fill="#fff"/><rect y="29" width="36" height="5" fill="#f3f7f2"/></svg>Wicket</a>
+    <a class="logo" href="/" aria-label="Wicket home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#4f46e5"/><rect x="13" y="15.500" width="4.500" height="9" rx="2.250" fill="#fff"/><rect x="22.500" y="15.500" width="4.500" height="9" rx="2.250" fill="#fff"/></svg>Wicket</a>
     <nav class="nav-links" aria-label="Main">
-      <a href="/#how">How it works</a>
-      <a href="/#features">Features</a>
+      <a href="/#easy">How it works</a>
+      <a href="/#cost">What it costs</a>
       <a href="/#start">Set it up</a>
-      <a href="/#faq">FAQ</a>
+      <a href="/#faq">Questions</a>
       <a class="keep" href="${REPO_URL}">GitHub</a>
     </nav>
   </div>
@@ -165,7 +161,6 @@ h1{margin:0;font:700 clamp(40px,5vw,64px)/1 var(--sans);letter-spacing:-.036em}
       <div class="who">${customer ? `Signed in as <b>${DEMO_USER.name}</b>, ${DEMO_USER.role} at ${DEMO_USER.venue}` : "Not signed in"}</div>
     </div>
   </div>
-  <div class="counter"></div>
 </div>
 <main class="wrap">
   <div class="grid">

@@ -18,7 +18,7 @@ describe("home page", () => {
   it("serves the marketing site at / and moves the playground to /playground", async () => {
     const a = app({ site: true, playground: { title: "Acme Support" } });
     const home = await (await a.request("/")).text();
-    expect(home).toContain("The support chat that");
+    expect(home).toContain("hears back");
     // The site shows a scripted demo; it must not load the live widget, which would reach the real support inbox.
     expect(home).not.toMatch(/<script[^>]+src="\/widget\.js"/);
     const pg = await (await a.request("/playground?as=visitor")).text();

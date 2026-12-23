@@ -2,678 +2,488 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wicket: free support chat for your app</title>
+<meta name="description" content="Wicket is a free, open-source support chat. It answers from your docs, passes the rest to your team in Discord, and tells everyone when their bug is fixed.">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#105040">
-<title>Wicket: the support chat that closes the loop</title>
-<meta name="description" content="Wicket is a help and feedback chat for your app. It answers from your docs, hands the rest to your team, logs every bug and idea, and tells each person when it ships. Also works from Claude Code and Cursor over MCP.">
-<meta property="og:title" content="Wicket: the support chat that closes the loop">
-<meta property="og:description" content="Answers from your docs. Hands off to your team. Logs every bug and idea, and tells each person when it ships.">
+<meta name="theme-color" content="#ffc62b">
 <link rel="canonical" href="https://wicketchat.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wicketchat.com/">
+<meta property="og:title" content="Wicket: everyone in line hears back">
+<meta property="og:description" content="Free, open-source support chat for your app. It answers from your docs, passes the rest to your team in Discord, and tells everyone when their bug is fixed.">
 <meta property="og:image" content="https://wicketchat.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Wicket assistant at an open window in a red-tiled ticket hall.">
+<meta property="og:image:alt" content="A line of round, colorful people waiting at the Wicket kiosk, under the words Everyone in line hears back.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M3 32V17a15 15 0 0 1 30 0v15z' fill='%23105040'/%3E%3Cpath d='M8 30V17a10 10 0 0 1 20 0v13z' fill='%23cfe3da'/%3E%3Ccircle cx='18' cy='23' r='8' fill='%234f46e5'/%3E%3Crect x='14' y='20' width='2.6' height='5' rx='1.3' fill='%23fff'/%3E%3Crect x='19.4' y='20' width='2.6' height='5' rx='1.3' fill='%23fff'/%3E%3Crect y='29' width='36' height='5' fill='%23105040'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Hammersmith+One&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%234f46e5'/%3E%3Crect x='12.500' y='15' width='5' height='10' rx='2.5' fill='%23fff'/%3E%3Crect x='22.500' y='15' width='5' height='10' rx='2.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Rethink+Sans:wght@400..800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --brass:#e2b04a;--stone:#eef1ee;--ink:#0e2720;--ink2:#4a5f57;--rule:#d3ded8;--wall:#105040;--deep:#06251d;--on:#ffffff;--on2:#d3e7dd;--glass:#ffe7ad;--glass2:#ffd277;--h1:#cf9b45;--h2:#a06f28;--frame:#f3f7f2;--sign:#0a1f19;--sign-t:#ffcf66;--blind:#e6efe8;--blind2:#cfdfd4;--blind3:#9fbcab;--shade:rgba(2,20,14,.55);--paper:#dcebe2;--paper-t:#3d574c;--stamp:#c0282d;--cta:#ffcf66;--cta-t:#0e2720;--cta-h:#ffdf94;--ring:#ffcf66;
-  --acc:#4f46e5; /* the product's own color: only the assistant and its chat use it */
-  --disp:"Hammersmith One","Gill Sans",Cabin,sans-serif;
-  --sans:Cabin,"Gill Sans",ui-sans-serif,system-ui,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-  --ease:cubic-bezier(.3,.8,.3,1);
-  --tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='208' height='88'%3E%3Crect width='208' height='88' fill='%230c4034'/%3E%3Crect x='1' y='1' width='102' height='42' fill='%23105040'/%3E%3Crect x='105' y='1' width='102' height='42' fill='%23125443'/%3E%3Crect x='-51' y='45' width='102' height='42' fill='%23105141'/%3E%3Crect x='53' y='45' width='102' height='42' fill='%230f4d3e'/%3E%3Crect x='157' y='45' width='102' height='42' fill='%23105141'/%3E%3Cg fill='%23fff' fill-opacity='.055'%3E%3Crect x='1' y='1' width='102' height='2'/%3E%3Crect x='105' y='1' width='102' height='2'/%3E%3Crect x='-51' y='45' width='102' height='2'/%3E%3Crect x='53' y='45' width='102' height='2'/%3E%3Crect x='157' y='45' width='102' height='2'/%3E%3C/g%3E%3C/svg%3E");
-  color-scheme:light;
+:root{--sun:#ffc62b;--tom:#ef3e2c;--red:#d5301f;--ink:#1b1340;--ind:#4f46e5;--sky:#bfe4ff;--pink:#ffa3c7;--mint:#86e3ae;--soft:#5b5478;
+--disp:"Bagel Fat One","Arial Rounded MT Bold",sans-serif;--sans:"Rethink Sans",ui-sans-serif,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--pop:cubic-bezier(.3,1.5,.5,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:500 20px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul,ol,pre{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}button{font-family:inherit;color:inherit}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:var(--disp);font-weight:400;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(46px,9vw,128px);line-height:.93}h2{font-size:clamp(42px,6.3vw,88px);line-height:.97}
+.lede{font-size:22px;line-height:1.42;max-width:31em;margin-top:22px;text-wrap:pretty}
+:focus-visible{outline:4px solid var(--ind);outline-offset:4px}
+.w{max-width:1280px;margin:0 auto;padding:0 40px;position:relative}
+.skip{position:absolute;left:16px;top:-90px;z-index:20;background:var(--ink);color:#fff;padding:12px 18px;border-radius:24px;font-weight:700}.skip:focus{top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 28px;border-radius:30px;border:0;font:700 20px var(--sans);text-decoration:none;background:var(--ink);color:#fff;white-space:nowrap;cursor:pointer}
+.btn:hover{background:var(--ind)}.btn.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* buttons you press to run the counter */
+.push{height:58px;padding:0 28px;border:0;border-radius:29px;background:var(--sun);color:var(--ink);font:700 22px var(--sans);white-space:nowrap;cursor:pointer;box-shadow:0 6px 0 rgba(27,19,64,.42);transition:transform .08s,box-shadow .08s,background-color .15s}
+.push:hover{background:#ffd968}.push:active{transform:translateY(6px);box-shadow:0 0 0 rgba(27,19,64,.42)}
+.nav{display:flex;align-items:center;gap:32px;height:92px;font-weight:700}
+.logo{font:400 34px var(--disp);display:flex;gap:12px;align-items:center;margin-right:auto;text-decoration:none}.logo .ball{font-size:40px}
+.nav nav{display:flex;align-items:center;gap:32px}.nav nav a:not(.btn){text-decoration:none;padding:8px 0}.nav nav a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.nav .btn{height:48px;font-size:18px;padding:0 22px}
+
+/* ---- People ---- */
+.ball{position:relative;display:block;flex:none;width:1em;height:1em;border-radius:50%;background:radial-gradient(circle at 33% 24%,color-mix(in srgb,var(--c) 45%,#fff) 0,var(--c) 46%,color-mix(in srgb,var(--c) 78%,#1b1340) 100%)}
+.ball.dk{background:radial-gradient(circle at 33% 24%,#fff 0 40%,#d9d3ea 100%)}
+.ball svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform .25s;transform:translateX(calc(var(--ex,0em)*.5))}.ball.fc svg{transform:translate(var(--ex,0),var(--ey,0))}
+.eyes{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.15em;transform:translate(var(--ex,0),var(--ey,0));transition:transform .25s}
+.eyes i{width:.11em;height:.21em;border-radius:1em;background:#fff}.dk .eyes i{background:var(--ink)}
+.happy .eyes i{height:.11em;width:.16em;border-radius:.1em .1em 0 0}
+.shade::after{content:"";position:absolute;z-index:-1;left:8%;right:8%;bottom:-5px;height:14px;border-radius:50%;background:rgba(27,19,64,.2)}
+@keyframes hop{0%,100%{transform:none}25%,75%{transform:translateY(-26px)}50%{transform:none}}
+@keyframes jump{0%,100%{transform:none}40%{transform:translateY(-38px)}}
+.bub{background:#fff;color:var(--ink);font-weight:700;font-size:25px;line-height:1.2;padding:16px 24px;border-radius:26px 26px 5px 26px}
+
+/* ---- The street ---- */
+.hero{background:var(--sun);position:relative;overflow:clip;height:930px}
+.st{position:absolute;left:50%;bottom:0;width:1440px;height:560px;margin-left:-720px;transform-origin:50% 100%}
+.st::before{content:"";position:absolute;left:-1200px;right:-1200px;bottom:0;height:72px;background:#fff}
+.p{position:absolute;left:0;bottom:62px;width:1em;height:1em;transition:transform .75s cubic-bezier(.45,.05,.3,1);z-index:3}.p .ball{--ex:.09em}
+.p.hop .ball{animation:hop .75s}
+.p em{position:absolute;left:50%;bottom:8px;transform:translateX(-50%) rotate(-5deg);background:#fff;font:700 18px/1 var(--sans);padding:9px 12px;border-radius:5px;white-space:nowrap;box-shadow:0 0 0 2.5px var(--ink);opacity:0;transition:opacity .2s}
+.p.out em{opacity:1}.p.out .ball{--ey:-.1em}
+.say{position:absolute;right:826px;bottom:236px;white-space:nowrap;z-index:4;transform-origin:100% 100%;transition:transform .25s var(--pop),opacity .15s}.say.no{transform:scale(.6);opacity:0}
+.kiosk{position:absolute;left:660px;bottom:62px;width:400px;z-index:2}
+.board{margin:0 14px;background:var(--ink);color:var(--sun);border-radius:14px 14px 0 0;padding:18px 16px 22px;text-align:center;min-height:98px}
+.board strong{display:block;font:400 28px/1.1 var(--disp)}.board span{display:block;color:#fff;font-size:18px;line-height:1.3;margin-top:5px}
+.awn{--a1:var(--tom);height:62px;position:relative;z-index:2;margin:0 -14px;display:grid;grid-template-columns:repeat(9,1fr)}.awn i{background:var(--a1);border-radius:0 0 50px 50px}.awn i:nth-child(even){background:#fff}
+.body{height:330px;margin-top:-28px;background:linear-gradient(#c22a1b 0 36px,var(--tom) 36px)}
+.hole{position:absolute;left:40px;right:40px;bottom:128px;height:152px;background:var(--sky);overflow:hidden}
+.ck{position:absolute;left:50%;bottom:-22px;margin-left:-80px;font-size:160px;transition:transform .45s .15s var(--pop)}.ck .ball{--ex:-.13em}
+.ledge{position:absolute;left:16px;right:16px;bottom:106px;height:22px;background:#fff;border-radius:4px}
+.kiosk .push{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:28px}
+
+/* ---- Chat, as the widget draws it ---- */
+.chat{--a:var(--ind);--at:#fff;--r:20px;--bg:#f6f6f9;--fg:#17171f;--mu:#535362;--cd:#fff;--ln:#e6e6ee;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;font:500 18px/1.42 var(--sans)}
+.chat.dark{--bg:#17171d;--fg:#f1f1f5;--mu:#a2a2b2;--cd:#26262f;--ln:#33333f}
+.chat header{display:flex;align-items:center;gap:14px;padding:18px 22px;background:color-mix(in srgb,var(--a) 13%,var(--bg))}
+.chat header b{display:block;font-size:20px;line-height:1.2}.chat header small{font-size:16px;color:var(--mu)}.chat header .ball{font-size:46px;--c:var(--a)}
+.av{width:46px;height:46px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.log{flex:1;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.log p{max-width:84%;padding:12px 17px;border-radius:var(--r);background:var(--cd);box-shadow:0 0 0 1.5px var(--ln);align-self:flex-start}
+.log p.u{align-self:flex-end;background:var(--a);color:var(--at);box-shadow:none;border-bottom-right-radius:min(var(--r),5px)}
+.log small{font-size:15px;color:var(--mu);margin:-5px 0 4px 4px}.log .sys{align-self:center;margin:4px 0;background:var(--ln);padding:5px 14px;border-radius:20px}
+.comp{margin:0 18px 20px;border-radius:var(--r);box-shadow:inset 0 0 0 1.5px var(--ln);background:var(--cd);min-height:56px;display:flex;align-items:center;gap:12px;padding:8px 9px 8px 18px;color:var(--mu)}
+.comp i{margin-left:auto;width:40px;height:40px;border-radius:min(var(--r),13px);background:var(--a);color:var(--at);display:grid;place-items:center;flex:none}
+.late{transition:opacity .3s,transform .35s var(--pop)}.js .wait .late{opacity:0;transform:translateY(14px) scale(.96);visibility:hidden}
+
+/* ---- Who uses it ---- */
+.proof{padding:56px 0 0}.proof .w{display:flex;align-items:center;gap:26px}.proof .ball{font-size:96px}.proof .big{font:400 clamp(27px,3.1vw,42px)/1.08 var(--disp);letter-spacing:-.01em;text-wrap:balance}.proof p+p{margin-top:7px;text-wrap:pretty}.proof a{text-decoration-thickness:4px;text-underline-offset:6px;text-decoration-color:var(--sun)}.proof a:hover{text-decoration-color:var(--ind)}
+
+/* ---- Answers from the docs ---- */
+.easy{padding:84px 0 130px}.easy .g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:72px;align-items:end}
+.asks{margin-top:40px;display:grid;gap:16px;justify-items:start}.asks button{display:flex;align-items:center;gap:16px;border:0;background:none;padding:0;text-align:left;cursor:pointer;border-radius:30px}.asks .ball{font-size:68px;--ex:.09em}
+.asks .bub{background:#eeebf7;border-radius:26px 26px 26px 5px;font-size:23px;transition:background-color .15s}.asks button:hover .bub{background:#dfd9f2}.asks [aria-pressed=true] .bub{background:var(--sun)}
+.rep{display:flex;align-items:flex-end;gap:16px;position:relative;z-index:1;margin:0 -10px -26px 44px}.rep p{flex:1;background:var(--ink);color:#fff;border-radius:28px 28px 5px 28px;padding:24px 28px 26px;font-size:22px;line-height:1.4;min-height:166px}.rep .ball{font-size:104px;--ex:-.09em}.rep b{display:block;width:fit-content;margin-top:14px;background:var(--sun);color:var(--ink);font-size:18px;line-height:1.2;padding:8px 15px;border-radius:18px}
+.doc{background:#f3f0fb;border-radius:28px;padding:58px 40px 34px;display:grid;gap:6px}.url{font-weight:700;color:var(--soft);margin-bottom:4px}
+.sec{padding:16px 20px 18px;margin:0 -20px;border-radius:16px;transition:background-color .2s}.sec h3{font-size:25px;font-weight:800;letter-spacing:-.01em}.sec p{font-size:19px;line-height:1.45;margin-top:2px}.sec.on{background:var(--sun)}
+
+/* ---- Two sides ---- */
+.both{background:var(--sky);padding:120px 0 0;overflow:clip}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;margin-top:60px}.two h3{font-size:24px;font-weight:800;margin-bottom:16px;letter-spacing:-.01em}
+.two>div{display:flex;flex-direction:column}.scr{flex:1;border-radius:26px 26px 0 0;overflow:hidden}
+.dc{background:#313338;color:#dbdee1;font-size:18px;line-height:1.42;display:flex;flex-direction:column}.dc .t{padding:21px 26px;background:#2b2d31;color:#fff;font-weight:700;font-size:21px}
+.dc .b{flex:1;padding:22px 26px 10px;display:flex;flex-direction:column;gap:16px}.card{background:#2b2d31;border-left:5px solid var(--k);border-radius:5px;padding:11px 18px 13px}.dc b{color:#fff}.card>b,.f b{display:block;font-size:17px}
+.f{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:5px}.msg{display:grid;grid-template-columns:46px 1fr;gap:0 14px}.msg .av{border-radius:50%;background:var(--sun);color:var(--ink);grid-row:span 2}
+.reply{margin:12px 22px 24px;background:#40434b;border-radius:16px;padding:14px 14px 18px 20px;display:flex;align-items:center;gap:18px;color:#f2f3f5}.reply span{flex:1}.reply .push{box-shadow:0 6px 0 #1b1c20;font-size:20px;height:52px;padding:0 24px}
+html:not(.js) .reply .push,html:not(.js) #fixit,html:not(.js) #next,html:not(.js) #openup{display:none}
+
+/* ---- The suitcase ---- */
+.bag{background:var(--pink);padding:130px 0 0;overflow:clip;position:relative}.bag::after,.fix::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52px;background:#fff}
+.bagrow{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:44px;align-items:end;margin-top:48px;position:relative;z-index:1;padding-bottom:38px}
+.who{position:relative;padding-top:120px}.who .ball{font-size:230px;margin:0 auto;--ex:.08em}.who .bub{position:absolute;left:0;top:0;font-size:30px;padding:20px 28px;border-radius:30px 30px 30px 6px}.who.shade::after{left:18%;right:18%}
+.case{position:relative;margin-top:70px;background:#0f8a5a;border-radius:34px;padding:34px;box-shadow:inset 0 0 0 10px #0b7049}
+.case::before{content:"";position:absolute;left:50%;top:-54px;width:190px;height:70px;margin-left:-95px;border:18px solid var(--ink);border-bottom:0;border-radius:30px 30px 0 0;z-index:-1}
+.case dl{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tag{background:#fff;border-radius:14px;padding:18px 22px 20px 58px;position:relative}.tag::before{content:"";position:absolute;left:20px;top:24px;width:20px;height:20px;border-radius:50%;background:#0f8a5a;box-shadow:inset 0 3px 0 rgba(0,0,0,.25)}
+.tag dt{font-weight:800;font-size:22px;letter-spacing:-.01em}.tag dd{font-size:20px;line-height:1.4;overflow-wrap:anywhere}.tag:nth-child(1){transform:rotate(-1.6deg)}.tag:nth-child(2){transform:rotate(1.1deg)}.tag:nth-child(3){transform:rotate(1.300deg)}.tag:nth-child(4){transform:rotate(-1deg)}
+
+/* ---- Fix it once ---- */
+.fix{background:var(--red);color:#fff;padding:130px 0 0;overflow:clip;position:relative}
+.tk{margin-top:56px;color:var(--ink);background:linear-gradient(90deg,#fff calc(100% - 360px),var(--sun) 0);display:grid;grid-template-columns:minmax(0,1fr) 360px;-webkit-mask:radial-gradient(circle 22px at calc(100% - 360px) 0,transparent 97%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 22px at calc(100% - 360px) 100%,transparent 97%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle 22px at calc(100% - 360px) 0,transparent 97%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 22px at calc(100% - 360px) 100%,transparent 97%,#000) 0 100%/100% 51% no-repeat}
+.tk>div{padding:42px 46px}.tk h3{font:400 clamp(36px,4.2vw,56px)/1 var(--disp)}.tk p{font-size:22px;margin-top:14px;max-width:27em}
+.stub{border-left:4px dotted rgba(27,19,64,.5);display:grid;align-content:center;place-items:center;min-height:250px;position:relative}
+.stamp{pointer-events:none;font:400 88px/1 var(--disp);color:var(--red);border:9px solid var(--red);border-radius:16px;padding:8px 24px 14px;transform:rotate(-8deg);grid-area:1/1;transition:transform .28s var(--pop),opacity .12s}.stub .push{grid-area:1/1;font-size:24px;height:66px;border-radius:33px;background:var(--ink);color:#fff;box-shadow:0 6px 0 #c98f00}.stub .push:hover{background:var(--ind)}
+.js .open .stamp{opacity:0;transform:rotate(-8deg) scale(1.9)}.fix:not(.open) #fixit{visibility:hidden}
+.four{display:flex;justify-content:space-around;align-items:flex-end;margin-top:128px;position:relative;z-index:1;padding-bottom:38px}.four>div{position:relative}
+.four .ball{--ey:-.08em}.four .bub{position:absolute;left:50%;bottom:calc(100% + 18px);font-size:21px;padding:12px 18px;white-space:nowrap;border-radius:20px 20px 20px 5px;transition:transform .3s var(--pop),opacity .15s;transform-origin:0 100%}
+.js .open .four .bub{opacity:0;transform:scale(.5)}.js .open .four .ball{--ey:.1em}.js .open .four .eyes i{height:.21em;width:.11em;border-radius:1em}
+.cheer .four .ball{animation:jump .55s both}.cheer .four>div:nth-child(2) .ball{animation-delay:.09s}.cheer .four>div:nth-child(3) .ball{animation-delay:.18s}.cheer .four>div:nth-child(4) .ball{animation-delay:.27s}
+.four>div:nth-child(2) .bub{transition-delay:.12s}.four>div:nth-child(3) .bub{transition-delay:.22s}.four>div:nth-child(4) .bub{transition-delay:.32s}
+
+/* ---- Signpost ---- */
+.fits{padding:130px 0 0;overflow:clip}
+.post{position:relative;margin-top:64px;display:grid;gap:18px;padding-bottom:0}
+.post::before{content:"";position:absolute;left:50%;top:-26px;bottom:0;width:26px;margin-left:-13px;background:var(--ink);border-radius:13px 13px 0 0}
+.sg{position:relative;width:66%;padding:22px 64px 24px 36px;background:var(--b);clip-path:polygon(0 0,calc(100% - 42px) 0,100% 50%,calc(100% - 42px) 100%,0 100%);margin-left:30%}
+.sg:nth-child(even){margin-left:4%;clip-path:polygon(42px 0,100% 0,100% 100%,42px 100%,0 50%);padding:22px 36px 24px 72px}
+.sg dt{font:400 33px/1.1 var(--disp)}.sg dd{margin-top:5px;font-size:20px;line-height:1.4}
+.ground{height:64px}
+/* ---- Terminal ---- */
+.term{background:var(--ind);color:#fff;padding:120px 0 0;overflow:clip}.term .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.term .g>div:first-child{padding-bottom:110px}
+.tty{position:relative;align-self:end;margin-top:120px}.tty>.ball{font-size:170px;position:absolute;right:70px;top:-132px;--ey:.16em;--ex:-.1em}
+.tty pre{position:relative;background:var(--ink);color:#e9e4ff;border-radius:22px 22px 0 0;padding:34px 36px 44px;font:18px/1.65 var(--mono);white-space:pre-wrap}.tty i{font-style:normal;color:#a99fd8}.tty b{color:var(--sun);font-weight:600}
+
+/* ---- Paint it ---- */
+.paint{background:var(--mint);padding:130px 0 0;overflow:clip}.paint .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:80px;align-items:end}.paint .g>div:first-child{padding-bottom:110px;align-self:center}
+.ctl{margin-top:36px;display:grid;gap:24px}.ctl>div>span{display:block;font-weight:800;margin-bottom:10px}
+.sw{display:flex;flex-wrap:wrap;gap:14px}.sw button{width:54px;height:54px;border:0;border-radius:50%;cursor:pointer;background:var(--c)}.sw button:hover{box-shadow:0 0 0 4px var(--mint),0 0 0 7px #fff}.sw button[aria-pressed=true]{box-shadow:0 0 0 4px var(--mint),0 0 0 8px var(--ink)}
+.seg{display:inline-flex;background:#fff;border-radius:27px;padding:5px}.seg button{border:0;background:none;font:700 18px var(--sans);height:44px;padding:0 22px;border-radius:22px;cursor:pointer}.seg button:hover{background:#ece9f5}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.stall{--a:var(--ind);position:relative}.stall .awn{--a1:var(--a);height:74px;margin:0}
+.stall .in{margin:-40px 18px 0;background:color-mix(in srgb,var(--a) 72%,#1b1340);padding:58px 22px 0}.stall .chat{border-radius:var(--r) var(--r) 0 0;overflow:hidden}
+
+/* ---- Price board ---- */
+.cost h2{font-size:clamp(40px,5.3vw,76px)}.cost{background:var(--ink);color:#fff;padding:0 0 130px;position:relative}
+.strip{height:88px;overflow:hidden;display:flex;margin-bottom:96px}.strip i{flex:1 0 96px;height:88px;border-radius:0 0 48px 48px;background:var(--sun)}.strip i:nth-child(even){background:#fff}
+.cost .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:start}
+.menu li{display:grid;grid-template-columns:1fr auto;gap:0 20px;align-items:baseline;padding:0 0 26px}.menu b{font-size:27px;font-weight:800;letter-spacing:-.01em}.menu strong{font:400 48px/1 var(--disp);color:var(--sun);white-space:nowrap}.menu span{grid-column:1/-1;color:#cfc8ea;max-width:30em}
+
+/* ---- Set it up ---- */
+.start{padding:130px 0}.start .g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;margin-top:56px;align-items:start}
+.steps{display:grid;gap:10px}.steps button{display:block;width:100%;text-align:left;border:0;background:none;padding:18px 24px 20px;border-radius:22px;cursor:pointer;font:500 19px/1.4 var(--sans)}.steps b{display:block;font:400 27px/1.15 var(--disp);margin-bottom:3px}
+.steps button:hover{background:#f1eff8}.steps button[aria-selected=true]{background:var(--sun)}
+.code{background:var(--ink);border-radius:26px;overflow:hidden;position:relative;min-height:440px}.code pre{color:#e9e4ff;padding:76px 38px 40px;font:17px/1.7 var(--mono);overflow:auto}.code .c{color:#a99fd8}.code .s{color:#9fe8bd}.code .k{color:var(--sun)}
+.code .copy{position:absolute;right:18px;top:18px;height:42px;padding:0 18px;border-radius:21px;border:0;background:#3a2f70;color:#fff;font:700 16px var(--sans);cursor:pointer}.code .copy:hover{background:var(--ind)}
+
+/* ---- Questions ---- */
+.faq{background:var(--sky);padding:130px 0 120px}.faq .q{margin-top:56px;display:grid;gap:18px;max-width:1010px}
+.faq summary{list-style:none;display:flex;align-items:center;gap:20px;cursor:pointer}.faq summary::-webkit-details-marker{display:none}.faq summary .ball{font-size:72px;--ex:.09em}
+.faq summary .bub{border-radius:26px 26px 26px 5px;font-size:24px;display:flex;align-items:center;gap:18px;transition:background-color .15s}.faq summary .bub::after{content:"";flex:none;width:12px;height:12px;border:solid var(--ink);border-width:0 4px 4px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}.faq [open] summary .bub::after{transform:translateY(3px) rotate(225deg)}.faq summary:hover .bub{background:var(--sun)}
+.faq .an{display:flex;justify-content:flex-end;align-items:flex-end;gap:18px;margin:16px 0 22px 92px}.faq .an p{background:var(--ink);color:#fff;border-radius:26px 26px 5px 26px;padding:20px 28px 22px;max-width:36em}.faq .an .ball{font-size:72px;--ex:-.09em}
+
+/* ---- Closing time ---- */
+.end{background:var(--sun);position:relative;overflow:clip;height:900px;padding-top:120px}.end h2{max-width:8.500em}.end .kiosk{left:850px}
+.shut{position:absolute;inset:0;background:repeating-linear-gradient(#fff 0 20px,#d5cfe6 20px 23px);transition:transform .6s cubic-bezier(.5,0,.2,1);z-index:2}.js .end:not(.up) .ck{transform:translateY(110%)}.up .shut,html:not(.js) .shut{transform:translateY(-101%)}.up .p .ball{animation:jump .55s both}
+.end .p .ball{--ex:.09em}
+footer{background:#fff;padding:0 0 44px;font-size:18px}footer .w{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center}footer a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:4px}footer .logo{font-size:26px;text-decoration:none}footer .logo .ball{font-size:30px}
+
+@media(max-width:1240px){.hero .st,.end .st{left:max(50%,600px);transform:scale(.8)}.end .st{left:50%}.cost h2{font-size:clamp(40px,5vw,64px)}.who{padding-top:150px}.hero{height:850px}.end{height:800px}.sg{width:78%;margin-left:20%}.sg:nth-child(even){margin-left:2%}.paint .g{gap:48px}}
+@media(max-width:900px){
+ body{font-size:19px}h1{font-size:12.6vw}h2{font-size:clamp(40px,10.500vw,66px)}.lede{font-size:20px}.w{padding:0 22px}
+ .nav{height:76px}.nav nav a:not(.btn){display:none}.nav .btn{height:44px}
+ .proof{padding-top:36px}.proof .w{align-items:flex-start;gap:16px}.proof .ball{font-size:58px}.easy{padding:60px 0 84px}.both,.bag,.fix,.fits,.term,.paint,.start,.faq{padding-top:88px}.start,.faq{padding-bottom:88px}.cost{padding-bottom:88px}
+ .easy .g,.two,.bagrow,.term .g,.paint .g,.cost .g,.start .g{grid-template-columns:minmax(0,1fr);gap:40px}
+ .two>div:last-child{order:-1}.two>div:last-child .scr{border-radius:26px}.dc .late{display:none}.two .chat .log{min-height:430px}.sw{gap:9px}.sw button{width:46px;height:46px}.asks .ball{font-size:54px}.asks .bub{font-size:20px;padding:14px 18px}.asks button{gap:11px}.rep{margin:0 0 -22px;gap:8px}.rep p{font-size:19px;padding:20px 22px 22px}.rep .ball{font-size:66px}.doc{padding:46px 30px 22px}.reply{flex-direction:column;align-items:stretch;padding:16px 18px 22px}
+ .who{padding-top:96px}.who .ball{font-size:150px;margin-left:24px}.who .bub{font-size:25px}.who.shade::after{left:36px;right:auto;width:126px}.case{margin-top:48px;padding:26px 20px}.case dl{grid-template-columns:minmax(0,1fr);gap:14px}
+ .tk{grid-template-columns:minmax(0,1fr);background:linear-gradient(#fff,#fff);-webkit-mask:none;mask:none}.tk>div{padding:32px 26px}.stub{background:var(--sun);border-left:0;border-top:4px dotted rgba(27,19,64,.5);min-height:200px}.stamp{font-size:72px}
+ .four{zoom:.58;margin-top:170px}.four .bub{font-size:31px;padding:16px 24px}.four>div:nth-child(2) .bub,.four>div:nth-child(3) .bub{display:none}.four>div:nth-child(4) .bub{left:auto;right:40%;border-radius:20px 20px 5px 20px;transform-origin:100% 100%}
+ .post{margin-top:44px}.post::before{left:34px}.sg,.sg:nth-child(even){width:auto;margin:0;padding:20px 50px 22px 26px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%)}.sg dt{font-size:28px}
+ .term .g>div:first-child,.paint .g>div:first-child{padding-bottom:0}.tty{margin-top:110px}.tty>.ball{right:30px;font-size:130px;top:-100px}.tty pre{font-size:15px;padding:26px 22px 34px}
+ .strip{margin-bottom:64px}.strip i{flex-basis:56px;height:64px}.strip{height:64px}.menu strong{font-size:36px}.menu b{font-size:23px}
+ .code{min-height:0}.code pre{font-size:14.5px;padding:74px 22px 28px}.steps button{padding:14px 20px 16px}
+ .faq summary{gap:12px}.faq summary .ball,.faq .an .ball{font-size:50px}.faq summary .bub{font-size:20px;padding:14px 18px}.faq .an{margin-left:20px;gap:10px}.faq .an p{padding:16px 20px 18px}
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit}
-a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:rgba(226,176,74,.3)}
-svg{display:block}
-h1,h2,h3,p,dl,dd,pre{margin:0}
-h1,h2,h3{font-family:var(--sans);font-weight:700;text-wrap:balance}
-h2{font-size:clamp(35px,4.2vw,56px);line-height:1.04;letter-spacing:-.03em}
-::selection{background:var(--brass);color:var(--ink)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.hall :focus-visible,.end :focus-visible{outline-color:var(--ring)}
-.wrap{max-width:1216px;margin:0 auto;padding-left:max(32px,env(safe-area-inset-left));padding-right:max(32px,env(safe-area-inset-right))}
-.lede{font-size:20px;color:var(--ink2);max-width:54ch;margin-top:18px;text-wrap:pretty}
-.skip{position:absolute;left:16px;top:-80px;z-index:9;background:var(--brass);color:var(--ink);padding:10px 16px;font-weight:700}
-.skip:focus{top:12px}
-
-.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 24px;border-radius:4px;font:700 18px var(--sans);text-decoration:none;white-space:nowrap;transition:background-color .15s,color .15s}
-.btn svg{width:19px;height:19px}
-.btn-b{background:var(--cta);color:var(--cta-t)}.btn-b:hover{background:var(--cta-h)}
-.btn-g{background:var(--wall);color:#fff}.btn-g:hover{background:var(--deep)}
-.btn-l{box-shadow:inset 0 0 0 2px currentColor;color:var(--on)}.btn-l:hover{background:var(--on);color:var(--wall)}
-
-/* ---- The hall ---- */
-.hall{background:var(--wall) var(--tile) 50% 0;color:var(--on);position:relative;overflow:clip}
-.nav{display:flex;align-items:center;height:76px;gap:32px;font-weight:600}
-.logo{display:flex;align-items:center;gap:12px;font:28px var(--disp);letter-spacing:-.02em;text-decoration:none;color:inherit}
-.logo svg{width:38px;height:38px}
-.nav nav{display:flex;gap:30px;margin-left:auto}
-.nav nav a{text-decoration:none;padding:9px 0}
-.nav nav a:hover{text-decoration:underline;text-decoration-color:var(--ring);text-decoration-thickness:3px;text-underline-offset:7px}
-.say{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:52px;align-items:end;padding:22px 0 40px}
-.say h1{font-size:clamp(44px,5.35vw,76px);line-height:.98;letter-spacing:-.036em}
-.say p{font-size:19px;line-height:1.5;color:var(--on2);text-wrap:pretty}
-.free{margin-top:14px;font-size:17px!important}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-
-.row{display:flex;gap:22px;height:532px}
-.win{--t:78px;position:relative;flex:1 1 0;min-width:0;border:12px solid var(--frame);border-bottom:0;border-radius:50% 50% 0 0/calc(var(--t) + 12px) calc(var(--t) + 12px) 0 0;background:var(--deep);overflow:hidden;transition:flex-grow .55s var(--ease)}
-.win.open{flex-grow:4.35;box-shadow:0 0 110px 6px rgba(255,205,105,.34)}
-/* The sign is the button. On a shut window it covers the whole thing. */
-.sign{position:absolute;inset:0;z-index:4;display:block;width:100%;border:0;padding:0;background:none;color:var(--sign-t);font:22px/1 var(--disp);letter-spacing:-.005em;text-align:center;cursor:pointer}
-.sign span{position:absolute;left:0;right:0;top:0;height:var(--t);display:flex;align-items:flex-end;justify-content:center;padding-bottom:17px;background:var(--sign);border-bottom:8px solid var(--frame);box-sizing:content-box;height:calc(var(--t) - 17px)}
-.win.open .sign{bottom:auto;height:calc(var(--t) + 8px);cursor:default}
-.win.open .sign span{font-size:26px}
-/* The blind */
-.blind{position:absolute;z-index:3;left:0;right:0;top:calc(var(--t) + 8px);bottom:70px;background:repeating-linear-gradient(180deg,var(--blind) 0 21px,var(--blind2) 21px 22px);border-bottom:9px solid var(--blind3);color:var(--ink);padding:26px 12px;font-size:18px;line-height:1.28;font-weight:600;text-align:center;transition:transform .6s var(--ease)}
-.blind::after{content:"";position:absolute;left:50%;bottom:-49px;width:18px;height:18px;margin-left:-12px;border:3px solid var(--brass);border-radius:50%}
-.blind::before{content:"";position:absolute;left:50%;bottom:-26px;width:2px;height:17px;margin-left:-1px;background:var(--brass)}
-.win:not(.open):hover .blind{transform:translateY(-34px)}
-.win.open .blind{transform:translateY(-122%)}
-.win.first .blind{animation:up .9s .35s var(--ease) both}
-@keyframes up{from{transform:none}to{transform:translateY(-122%)}}
-
-/* Inside an open window */
-.in{position:absolute;inset:calc(var(--t) + 8px) 0 0;display:grid;grid-template-columns:minmax(0,1fr) 372px;background:var(--glass);min-width:560px}
-.booth{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--glass2),var(--glass) 70%)}
-.holes{position:absolute;left:14px;right:14px;top:16px;width:calc(100% - 28px);height:184px}
-.bars{position:absolute;inset:0 0 auto;height:206px;border-bottom:9px solid #c7922f;background:linear-gradient(90deg,transparent 0 15px,#b9862a 15px 17px,var(--brass) 17px 20px,#c7922f 20px 21px,transparent 21px) 50% 0/36px 100%}
-.clerk{position:absolute;left:50%;bottom:-16px;width:158px;height:158px;margin-left:-79px;font-size:158px;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
-.clerk.away{transform:translateY(112%);transition:transform .32s cubic-bezier(.5,0,.8,.4)}
-.ball{position:relative;display:block;width:1em;height:1em;border-radius:50%;overflow:hidden;background:var(--acc)}
-.ball .skin{position:absolute;inset:-6%;border-radius:50%;background:conic-gradient(from 20deg,var(--acc),color-mix(in srgb,var(--acc) 55%,white) 18%,var(--acc) 38%,color-mix(in srgb,var(--acc) 66%,black) 62%,var(--acc) 82%,var(--acc));filter:blur(.05em)}
-.ball::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 22%,rgba(255,255,255,.55),transparent 42%)}
-.eyes{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:.13em;transform:translate(var(--ex,0),var(--ey,0));transition:transform .18s ease-out}
-.eyes i{width:.105em;height:.2em;border-radius:99px;background:#fff}
-.happy .eyes i{height:.1em;width:.15em;border-radius:.09em .09em 0 0}
-
-.chat{display:flex;flex-direction:column;min-height:0;background:#fff;color:#1a1a22;margin:14px 14px 0 0;border-radius:14px 14px 0 0;overflow:hidden;text-align:left}
-.chat header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;background:#efeffc;font-size:16px;font-weight:700}
-.chat header small{font-size:14px;font-weight:500;color:#55556a}
-.log{flex:1;min-height:0;overflow:hidden;padding:0 14px 4px;display:flex;flex-direction:column;justify-content:flex-end;-webkit-mask-image:linear-gradient(transparent,#000 22px);mask-image:linear-gradient(transparent,#000 22px)}
-.log-in{display:flex;flex-direction:column;gap:8px}
-.m{max-width:88%;padding:9px 13px;border-radius:15px;font-size:15.5px;line-height:1.42}
-.m.u{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:4px}
-.m.a,.m.s{align-self:flex-start;background:#f0f0f6;border-bottom-left-radius:4px}
-.who{font-size:13.5px;color:#5d5d72;margin:2px 0 -4px 3px}
-.sys{align-self:center;font-size:14px;font-weight:600;color:#5d5d72;padding:3px 0}
-.src{display:flex;width:fit-content;align-items:center;gap:6px;margin-top:7px;padding:4px 9px 4px 7px;border-radius:7px;background:#fff;font-size:14px;font-weight:600;color:var(--acc)}
-.log .new{animation:in .28s var(--ease) both}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.dots{display:inline-flex;gap:5px;padding:14px}
-.dots i{width:7px;height:7px;border-radius:50%;background:#8b8ba0;animation:dot 1s infinite ease-in-out}
-.dots i:nth-child(2){animation-delay:.14s}.dots i:nth-child(3){animation-delay:.28s}
-@keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-.tk{display:grid;grid-template-columns:28px 1fr;gap:0 10px;align-items:center;width:fit-content;max-width:96%;padding:9px 14px 9px 11px;border-radius:12px;box-shadow:inset 0 0 0 1.5px #d9d9e6;font-size:15px;line-height:1.3}
-.tk .ic{grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#eaeaf2;color:#4a4a5c;transition:background-color .3s,color .3s}
-.tk span:last-child{font-size:14px;color:#55556a}
-.tk.done .ic{background:#15803d;color:#fff}.tk.plan .ic{background:#2563eb;color:#fff}
-.comp{margin:8px 12px 14px;height:48px;flex:none;border-radius:13px;box-shadow:inset 0 0 0 1.5px #d9d9e6;display:flex;align-items:center;gap:8px;padding:0 5px 0 14px;font-size:15.5px;color:#65657a}
-.comp.on{box-shadow:inset 0 0 0 2px var(--acc);color:#1a1a22}
-.comp span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;display:flex}
-.comp.on span{justify-content:flex-end;flex:0 1 auto}
-.comp i{margin-left:auto;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;background:#eaeaf2;color:#65657a;flex:none}
-.comp.on i{background:var(--acc);color:#fff}
-
-/* The counter */
-.counter{position:relative;z-index:1;height:30px;background:linear-gradient(180deg,#fff 0 5px,var(--stone) 5px 22px,#c3cbc6 22px)}
-.under{height:46px;background:linear-gradient(180deg,var(--shade),transparent 80%),var(--wall) var(--tile) 50% -22px}
-
-/* ---- One report, annotated ---- */
-.report{background:var(--paper);padding:112px 0 120px}
-.report .lede{color:var(--paper-t)}
-.form{margin-top:56px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.note{padding:26px 56px 30px 0;border-top:2px solid rgba(35,17,15,.18)}
-.note h3{font-size:24px;line-height:1.15;letter-spacing:-.018em}
-.note p{margin-top:8px;color:var(--paper-t);max-width:40ch;text-wrap:pretty}
-.field{background:#fff;padding:26px 40px 30px;border-top:2px solid var(--rule);position:relative}
-.top{grid-column:2;background:#fff;padding:30px 40px 18px;display:flex;justify-content:space-between;align-items:baseline;font:700 30px var(--sans);letter-spacing:-.025em}
-.top span:last-child{color:var(--stamp);font-size:25px;font-variant-numeric:tabular-nums}
-.field b{display:block;font-size:16px;font-weight:600;color:var(--ink2)}
-.field p{font-size:20px;line-height:1.4;margin-top:4px;text-wrap:pretty}
-.field table{border-collapse:collapse;margin-top:6px;font-size:18px}
-.field th{font-weight:500;text-align:left;color:var(--ink2);padding:3px 24px 3px 0;vertical-align:top}
-.field td{padding:3px 0;overflow-wrap:anywhere}
-.field code{font:16px var(--mono)}
-.err{color:#b42318}
-.field .by{padding-right:190px}
-.tear{grid-column:2;height:12px;background:radial-gradient(circle 7px at 50% 100%,transparent 96%,#fff) 0 0/20px 12px}
-.stamp{position:absolute;right:34px;top:24px;border:5px solid var(--stamp);color:var(--stamp);font:46px/1 var(--disp);letter-spacing:-.01em;padding:9px 20px 11px;transform:rotate(-8deg);mix-blend-mode:multiply}
-.js .stamp{opacity:0}
-.js .stamp.hit{opacity:1;animation:thump .36s cubic-bezier(.3,1.4,.5,1) both}
-@keyframes thump{from{opacity:0;transform:rotate(-8deg) scale(1.9)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
-
-.now{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:44px;padding-left:41.667%}
-.now p{color:var(--paper-t);max-width:34ch;line-height:1.4}
-
-/* ---- The fare board ---- */
-.fares{margin-top:120px;background:var(--deep);color:#fff;padding:104px 0 112px}
-.fares .lede{color:var(--on2)}
-.fares dl{margin-top:48px}
-.fares dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);align-items:baseline;padding:20px 0 22px;border-top:2px solid rgba(255,255,255,.17)}
-.fares dl div:last-child{border-bottom:2px solid rgba(255,255,255,.17)}
-.fares dt{font-size:24px;font-weight:700;letter-spacing:-.018em}
-.fares .p{font:46px/1 var(--disp);color:var(--sign-t);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.fares .p.w{font-size:30px}
-.fares .d{color:var(--on2);text-wrap:pretty}
-/* ---- Quiet sections ---- */
-.sec{padding:120px 0 0}
-.spec{margin-top:52px}
-.spec div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);padding:22px 0;border-top:2px solid var(--rule)}
-.spec div:last-child{border-bottom:2px solid var(--rule)}
-.spec dt{font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.018em}
-.spec dd{color:var(--ink2);max-width:62ch;text-wrap:pretty}
-.spec strong{color:var(--ink);font-weight:650}
-.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
-.pair>*{min-width:0}
-.pair>:first-child{padding-right:56px}
-.ctl{margin-top:34px;display:grid;gap:24px}
-.ctl>div>span{display:block;font-weight:600;margin-bottom:9px}
-.sw{display:flex;flex-wrap:wrap;gap:12px}
-.sw button{width:46px;height:46px;border:0;border-radius:50%;cursor:pointer;background:var(--c)}
-.sw button:hover{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--rule)}
-.sw button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
-.seg{display:inline-flex;box-shadow:inset 0 0 0 2px var(--ink);border-radius:4px;overflow:hidden}
-.seg button{border:0;background:none;font:600 17px var(--sans);color:var(--ink);height:44px;padding:0 22px;cursor:pointer}
-.seg button:hover{background:var(--stone)}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-input[type=range]{width:min(300px,100%);accent-color:var(--ink);height:28px;margin:0}
-.stage{--a:#4f46e5;background:var(--paper);padding:64px 40px}
-.mw{--r:22px;--b:#fff;--t:#16161d;--mu:#5f5f6c;--bu:#f0f0f6;--l:#d9d9e6;max-width:400px;margin:0 auto;background:var(--b);color:var(--t);border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1.5px var(--l)}
-.mw.night{--b:#141419;--t:#ededf2;--mu:#a4a4b0;--bu:#25252d;--l:#33333d}
-.mw-h{display:flex;align-items:center;gap:13px;padding:16px 18px;background:color-mix(in srgb,var(--a) 13%,var(--b))}
-.mw-h .ball{font-size:42px;--acc:var(--a);flex:none}
-.mw-h b{display:block;font-size:18px;line-height:1.25}.mw-h small{font-size:15px;color:var(--mu)}
-.mw-b{padding:20px 18px;display:grid;gap:10px;font-size:16.5px;line-height:1.4}
-.mw-b p{padding:10px 15px;border-radius:calc(var(--r)*.72);max-width:84%}
-.mw-b .y{justify-self:end;background:var(--a);color:#fff}.mw-b .z{justify-self:start;background:var(--bu)}
-.mw-i{margin:0 18px 18px;height:52px;border-radius:calc(var(--r)*.72);box-shadow:inset 0 0 0 1.5px var(--l);display:flex;align-items:center;justify-content:space-between;padding:0 7px 0 16px;font-size:16.5px;color:var(--mu)}
-.mw-i i{width:38px;height:38px;border-radius:calc(var(--r)*.5);background:var(--a);color:#fff;display:grid;place-items:center}
-pre{font:15px/1.7 var(--mono);white-space:pre;overflow-x:auto}
-.term{background:var(--ink);color:#e8f1ec;padding:36px 40px}
-.term pre{white-space:pre-wrap;overflow-wrap:anywhere}
-.t-com{color:#9db5ab}.t-fn{color:var(--sign-t)}.t-str,.t-ok{color:#a5d8bf}.t-key,.t-tag{color:#b9b5ff}
-.link{display:inline-block;margin-top:24px;font-weight:700;text-decoration-color:var(--brass);text-decoration-thickness:3px;text-underline-offset:6px}
-.link:hover{text-decoration-color:currentColor}
-.setup{margin-top:44px;background:var(--ink);color:#e8f1ec}
-.bar{display:flex;align-items:center;border-bottom:2px solid #2b463d;padding:0 16px 0 24px}
-.itabs{display:flex;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
-.bar button{flex:none;border:0;background:none;color:#b5c9c0;font:600 17px var(--sans);height:60px;padding:0 16px;cursor:pointer;display:flex;align-items:center;gap:8px}
-.bar button:hover{color:#fff}
-.itabs button[aria-selected=true]{color:#fff;box-shadow:inset 0 -5px 0 var(--brass)}
-.setup :focus-visible{outline-color:var(--brass);outline-offset:-4px}
-.setup pre{padding:32px 40px 38px;min-height:270px}
-.faq{align-items:start;padding-bottom:128px}
-.faq details{border-top:2px solid var(--rule)}
-.faq details:last-child{border-bottom:2px solid var(--rule)}
-.faq summary{list-style:none;cursor:pointer;padding:19px 0;font-size:21.5px;font-weight:700;line-height:1.3;letter-spacing:-.014em;display:flex;gap:20px;align-items:center}
-.faq summary:hover{color:var(--acc)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;margin-left:auto;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) 50%/18px 3px no-repeat,linear-gradient(currentColor,currentColor) 50%/3px 18px no-repeat}
-.faq details[open] summary::after{background-size:18px 3px,0 0}
-.faq p{padding:0 48px 24px 0;color:var(--ink2);max-width:66ch;text-wrap:pretty}
-.faq p a{color:var(--ink);font-weight:600}
-.faq code{font:16px var(--mono);background:var(--stone);color:var(--ink);padding:1px 6px}
-
-/* ---- The way out ---- */
-.end{background:var(--wall) var(--tile) 50% 0;color:var(--on);position:relative;overflow:hidden}
-.end .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:48px;min-height:400px}
-.end .c{padding:88px 0 80px}
-.end h2{font-size:clamp(44px,5.8vw,78px);line-height:.98;letter-spacing:-.036em;max-width:9.5em}
-.end .clerk{position:relative;left:auto;margin:0 72px 0 0;bottom:-56px;width:250px;height:250px;font-size:250px;flex:none}
-footer{background:var(--deep);color:#c5d8ce;font-size:17px}
-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-top:28px;padding-bottom:max(32px,env(safe-area-inset-bottom))}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 28px;margin-right:auto}
-footer a{text-decoration:none;font-weight:600;color:#fff;padding:7px 0}
-footer a:hover{text-decoration:underline;text-underline-offset:5px}
-footer :focus-visible{outline-color:var(--brass)}
-
-@media (max-width:1100px){
-  .say{gap:36px}
-  .row{gap:14px;height:528px}
-  .win{--t:64px;border-width:9px}
-  .win.open{flex-grow:5.6}
-  .sign{font-size:18px}.blind{font-size:16px;padding:22px 7px}
-  .in{grid-template-columns:minmax(0,1fr) 340px;min-width:460px}
-  .clerk{width:124px;height:124px;font-size:124px;margin-left:-62px}
-  .fares dl div{grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,5fr)}
-  .field,.top{padding-left:28px;padding-right:28px}.note{padding-right:32px}
-  .stamp{font-size:34px;border-width:4px;padding:7px 14px 9px;right:24px}.field .by{padding-right:150px}
-  .end .clerk{width:200px;height:200px;font-size:200px;margin-right:16px}
-}
-@media (max-width:860px){
-  body{font-size:17px}
-  .wrap{padding-left:20px;padding-right:20px}
-  .nav{height:68px}.nav nav a:not(.keep){display:none}
-  .say{grid-template-columns:minmax(0,1fr);gap:20px;padding:14px 0 34px}
-  .say h1{font-size:clamp(42px,12.6vw,80px)}
-  /* Windows stack: shut ones are a sign over a strip of blind */
-  .row{flex-direction:column;height:auto;gap:12px;max-width:520px;margin:0 auto}
-  .win,.win.open{flex:none}
-  .win{--t:0px;height:62px;border-width:8px 8px 0;border-radius:18px 18px 0 0}
-  .win.open{--t:56px;height:636px}
-  .win:not(.open) .sign{display:flex;align-items:center;gap:14px;text-align:left}
-  .win:not(.open) .sign span{position:static;height:100%;width:116px;flex:none;align-items:center;justify-content:center;border:0;border-right:8px solid var(--frame);padding:0;box-sizing:border-box;font-size:20px}
-  .win:not(.open) .blind{top:0;bottom:0;left:108px;border:0;padding:0 14px;display:flex;align-items:center;text-align:left;font-size:16.5px;line-height:1.15}
-  .win:not(.open) .blind::before,.win:not(.open) .blind::after{display:none}
-  .win:not(.open):hover .blind{transform:none}
-  .in{grid-template-columns:minmax(0,1fr);grid-template-rows:150px minmax(0,1fr);min-width:0}
-  .booth .holes,.booth .bars{height:58px}.booth .holes{display:none}
-  .clerk{width:118px;height:118px;font-size:118px;margin-left:-59px;bottom:-22px}
-  .chat{margin:0 10px}
-  .report{padding:84px 0 88px}.sec{padding-top:88px}
-  .form{display:block;margin-top:40px;background:#fff}
-  .top{padding:24px 20px 16px;font-size:26px}.top span:last-child{font-size:22px}
-  .note{padding:20px 20px 0;border-top:2px solid var(--rule)}.note h3{font-size:23px}.note p{color:var(--ink2);max-width:none}
-  .field{padding:14px 20px 24px;border:0}
-  .field>b,.field>p,.field table{margin-left:0}
-  .field p{font-size:18px}.field table{font-size:17px}.field code{font-size:14.5px}
-  .field>div{background:var(--stone);padding:14px 16px}
-  .tear{background:radial-gradient(circle 7px at 50% 100%,var(--paper) 96%,#fff) 0 0/20px 12px}
-  .stamp{font-size:24px;border-width:3px;padding:5px 10px 6px;top:46px;right:28px}.field .by{padding-right:100px}
-  .now{padding-left:0;margin-top:34px}.fares{margin-top:88px;padding:80px 0 84px}
-  .fares dl{margin-top:34px}.fares dl div{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.fares dt{font-size:22px}.fares .p{font-size:38px}.fares .p.w{font-size:25px}.fares .d{grid-column:1/-1}
-  .spec{margin-top:36px}.spec div,.pair{grid-template-columns:minmax(0,1fr);gap:6px}
-  .spec dt{font-size:22px}
-  .pair{gap:40px}.pair>:first-child{padding-right:0}
-  .stage{padding:36px 20px}.term{padding:24px 20px}pre{font-size:14px}
-  .setup pre{padding:24px 20px 28px;min-height:0}
-  .bar{padding:0 4px}
-  .faq{gap:28px;padding-bottom:88px}.faq p{padding-right:0}.faq summary{font-size:20px}
-  .end .wrap{display:block;min-height:0}.end .c{padding:72px 0 44px}
-  .end .clerk{margin:0 auto;width:180px;height:180px;font-size:180px;bottom:-34px}
-}
-@media (max-width:560px){
-  .bar{flex-wrap:wrap}.itabs{flex:1 1 100%}
-  .bar #copy{height:44px}
-  .ctas .btn{flex:1 1 100%;justify-content:center}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  html{scroll-behavior:auto}
-}
+@media(max-width:620px){.hero .st,.end .st{left:50%;transform:scale(.55)}.hero{height:830px}.hero .say{white-space:normal;width:212px;padding:15px 20px;right:822px}.end{height:830px}.end .st{margin-left:-900px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
-<noscript><style>.ctl,.bar{display:none}.win:not(.open) .sign{cursor:default}</style></noscript>
+<script>document.documentElement.className="js"</script>
 </head>
 <body>
-<a class="skip" href="#how">Skip to how it works</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-bug" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 0 1 6 0v2M7 10h10v4a5 5 0 0 1-10 0zM4 13h3M17 13h3M5 8l2 2M19 8l-2 2M5 19l2.5-2M19 19l-2.5-2"/></symbol>
-  <symbol id="i-bulb" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.8.6 1.1 1.4 1.1 2.2h5c0-.8.3-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
-  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
-</svg>
+<a class="skip" href="#easy">Skip to how it works</a>
 
-<div class="hall" id="top">
-  <div class="wrap">
+<div class="hero" id="top">
+  <div class="w">
     <header class="nav">
-      <a class="logo" href="#top" aria-label="Wicket home" translate="no"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 31V17a15 15 0 0 1 30 0v14z" fill="#f3f7f2"/><path d="M7.500 30V17a10.500 10.500 0 0 1 21 0v13z" fill="#ffd980"/><circle cx="18" cy="23" r="8" fill="#4f46e5"/><rect x="14" y="20" width="2.6" height="5" rx="1.3" fill="#fff"/><rect x="19.4" y="20" width="2.6" height="5" rx="1.3" fill="#fff"/><rect y="29" width="36" height="5" fill="#f3f7f2"/></svg>Wicket</a>
-      <nav aria-label="Main">
-        <a href="#how">How it works</a>
-        <a href="#features">Features</a>
-        <a href="#start">Set it up</a>
-        <a href="#faq">FAQ</a>
-        <a class="keep" href="https://github.com/Stixels/wicket">GitHub</a>
-      </nav>
+      <a class="logo" href="#top" aria-label="Wicket home" translate="no"><span class="ball" style="--c:#4f46e5"><span class="eyes"><i></i><i></i></span></span>Wicket</a>
+      <nav aria-label="Main"><a href="#easy">How it works</a><a href="#cost">What it costs</a><a href="#faq">Questions</a><a href="https://github.com/Stixels/wicket">GitHub</a><a class="btn" href="#start">Set it up</a></nav>
     </header>
-    <div class="say">
-      <h1>The support chat that closes the loop</h1>
-      <div>
-        <p>Wicket answers people from your docs and passes the rest to your team. When a bug is fixed or an idea ships, everyone who asked hears about it.</p>
-        <div class="ctas">
-          <a class="btn btn-b" href="#start">Set it up</a>
-          <a class="btn btn-l" href="https://github.com/Stixels/wicket"><svg aria-hidden="true"><use href="#i-gh"/></svg>View on GitHub</a>
-        </div>
-        <p class="free">Free and open source. One script tag to add it.</p>
-      </div>
-    </div>
-    <div class="row" id="row" role="group" aria-label="Example conversations. Pick a window to play one.">
-      <div class="win open first"><button class="sign" aria-pressed="true"><span>Questions</span></button><div class="blind">“How do I export a PDF?”</div>
-        <div class="in" id="in" role="img" aria-label="An example conversation with the Wicket assistant.">
-          <div class="booth" aria-hidden="true"><svg class="holes" viewBox="0 0 200 184" preserveAspectRatio="none"><rect width="200" height="184" fill="var(--h1)"/><rect x="3.0" y="3.0" width="44.0" height="55.3" fill="var(--h2)"/><rect x="7.0" y="49.3" width="33.0" height="6" fill="#fff"/><rect x="9.0" y="41.3" width="33.0" height="6" fill="#f3dfae"/><rect x="11.0" y="33.3" width="33.0" height="6" fill="#e9efec"/><rect x="53.0" y="3.0" width="44.0" height="55.3" fill="var(--h2)"/><rect x="57.0" y="49.3" width="33.0" height="6" fill="#fff"/><rect x="103.0" y="3.0" width="44.0" height="55.3" fill="var(--h2)"/><rect x="153.0" y="3.0" width="44.0" height="55.3" fill="var(--h2)"/><rect x="157.0" y="49.3" width="33.0" height="6" fill="#fff"/><rect x="159.0" y="41.3" width="33.0" height="6" fill="#f3dfae"/><rect x="3.0" y="64.3" width="44.0" height="55.3" fill="var(--h2)"/><rect x="7.0" y="110.7" width="33.0" height="6" fill="#fff"/><rect x="53.0" y="64.3" width="44.0" height="55.3" fill="var(--h2)"/><rect x="103.0" y="64.3" width="44.0" height="55.3" fill="var(--h2)"/><rect x="107.0" y="110.7" width="33.0" height="6" fill="#fff"/><rect x="109.0" y="102.7" width="33.0" height="6" fill="#f3dfae"/><rect x="111.0" y="94.7" width="33.0" height="6" fill="#e9efec"/><rect x="153.0" y="64.3" width="44.0" height="55.3" fill="var(--h2)"/><rect x="157.0" y="110.7" width="33.0" height="6" fill="#fff"/><rect x="3.0" y="125.7" width="44.0" height="55.3" fill="var(--h2)"/><rect x="53.0" y="125.7" width="44.0" height="55.3" fill="var(--h2)"/><rect x="57.0" y="172.0" width="33.0" height="6" fill="#fff"/><rect x="59.0" y="164.0" width="33.0" height="6" fill="#f3dfae"/><rect x="103.0" y="125.7" width="44.0" height="55.3" fill="var(--h2)"/><rect x="107.0" y="172.0" width="33.0" height="6" fill="#fff"/><rect x="153.0" y="125.7" width="44.0" height="55.3" fill="var(--h2)"/></svg><div class="bars"></div><div class="clerk happy" id="clerk"><span class="ball"><span class="skin"></span><span class="eyes"><i></i><i></i></span></span></div></div>
-          <div class="chat" aria-hidden="true">
-            <header>Atlas support<small>Replies in a few hours</small></header>
-            <div class="log"><div class="log-in" id="log"><div class="m u">How do I export a project as a PDF?</div><div class="who">Assistant</div><div class="m a">Open the project, then choose <b>File › Export › PDF</b>. You can pick which pages to include.<span class="src"><svg width="14" height="14"><use href="#i-doc"/></svg>Exporting projects › PDF</span></div><div class="m u">Perfect, thanks!</div></div></div>
-            <div class="comp" id="comp"><span><em id="ctext" style="font-style:normal">Write a message…</em></span><i><svg width="18" height="18"><use href="#i-send"/></svg></i></div>
-          </div>
-        </div>
-      </div>
-      <div class="win"><button class="sign" aria-pressed="false"><span>Billing</span></button><div class="blind">“I was charged twice.”</div></div>
-      <div class="win"><button class="sign" aria-pressed="false"><span>Bugs</span></button><div class="blind">“My calendar went blank.”</div></div>
-      <div class="win"><button class="sign" aria-pressed="false"><span>Ideas</span></button><div class="blind">“Could it have a dark mode?”</div></div>
-    </div>
+    <h1>Everyone in line <br>hears back</h1>
+    <p class="lede" style="max-width:23.5em">Wicket is a free support chat for your app. It answers from your docs and passes the rest to your team.</p>
+    <div class="ctas"><a class="btn" href="#start">Set it up</a><a class="btn o" href="https://github.com/Stixels/wicket"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>View on GitHub</a></div>
   </div>
-  <div class="counter"></div>
-  <div class="under"></div>
+  <div class="st" id="st" role="group" aria-label="A line of people at the Wicket kiosk">
+      <div class="say bub" id="say" aria-live="polite">How do I export a PDF?</div>
+      <div class="p shade" data-s="118" style="font-size:118px"><span class="ball" style="--c:#ff7fb0"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#ef3e2c"><path d="M50 4L24-10v27zM50 4L76-10v27z"/><circle cx="50" cy="4" r="6.500" fill="#fff"/></g></svg></span><em></em></div>
+      <div class="p shade" data-s="136" style="font-size:136px"><span class="ball" style="--c:#12a06a"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M9 31C13 2 87 2 91 31z" fill="#ef3e2c"/><rect x="4" y="25" width="92" height="13" rx="6.500" fill="#fff"/><circle cx="50" cy="3" r="8" fill="#fff"/></svg></span><em></em></div>
+      <div class="p shade" data-s="104" style="font-size:104px"><span class="ball dk fc" style="--c:#ffffff"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#1b1340" stroke-width="4.5"><circle cx="36" cy="50" r="12.5"/><circle cx="64" cy="50" r="12.5"/><path d="M48.500 50h3"/></g></svg></span><em></em></div>
+      <div class="p shade" data-s="146" style="font-size:146px"><span class="ball" style="--c:#1b9be0"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 30C14 0 80 0 86 28L118 33C119 40 112 41 104 40L10 38z" fill="#1b1340"/></svg></span><em></em></div>
+      <div class="p shade" data-s="112" style="font-size:112px"><span class="ball" style="--c:#ff8b2b"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 7C24-10 34-18 38-4 40-22 54-24 54-5 62-20 74-12 66 6z" fill="#1b1340"/></svg></span><em></em></div>
+      <div class="p shade" data-s="130" style="font-size:130px"><span class="ball fc" style="--c:#ef3e2c"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 66C42 58 32 62 28 70 38 74 47 73 50 69 53 73 62 74 72 70 68 62 58 58 50 66z" fill="#1b1340"/></svg></span><em></em></div>
+      <div class="p shade" data-s="120" style="font-size:120px"><span class="ball" style="--c:#8ed11f"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M3 52C-3-14 103-14 97 52" fill="none" stroke="#1b1340" stroke-width="7"/><rect x="-6" y="38" width="16" height="30" rx="8" fill="#1b1340"/><rect x="90" y="38" width="16" height="30" rx="8" fill="#1b1340"/></svg></span><em></em></div>
+      <div class="p shade" data-s="132" style="font-size:132px"><span class="ball dk" style="--c:#ffffff"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27-26h46v30H27z" fill="#1b1340"/><rect x="27" y="-6" width="46" height="8" fill="#ef3e2c"/><rect x="14" y="2" width="72" height="8" rx="4" fill="#1b1340"/></svg></span><em></em></div>
+      <div class="p shade" data-s="108" style="font-size:108px"><span class="ball fc" style="--c:#ff7fb0"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#1b1340" stroke-width="4.5"><circle cx="36" cy="50" r="12.5"/><circle cx="64" cy="50" r="12.5"/><path d="M48.500 50h3"/></g></svg></span><em></em></div>
+      <div class="p shade" data-s="140" style="font-size:140px"><span class="ball" style="--c:#1b9be0"><span class="eyes"><i></i><i></i></span></span><em></em></div>
+      <div class="p shade out" data-s="124" style="font-size:124px"><span class="ball" style="--c:#8ed11f"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 7C24-10 34-18 38-4 40-22 54-24 54-5 62-20 74-12 66 6z" fill="#1b1340"/></svg></span><em>Fixed</em></div>
+      <div class="p shade out" data-s="108" style="font-size:108px"><span class="ball" style="--c:#ff7fb0"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27-26h46v30H27z" fill="#1b1340"/><rect x="27" y="-6" width="46" height="8" fill="#ef3e2c"/><rect x="14" y="2" width="72" height="8" rx="4" fill="#1b1340"/></svg></span><em>Refunded</em></div>
+      <div class="kiosk">
+        <div class="board" id="board"><strong>Answered from your docs</strong><span>with a link to the exact section</span></div><div class="awn"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="body"></div><div class="hole"><div class="ck"><span class="ball clerk" style="--c:#4f46e5"><span class="eyes"><i></i><i></i></span></span></div></div><div class="ledge"></div><button class="push" id="next" type="button">Next, please</button>
+      </div>
+  </div>
 </div>
 
 <main>
-  <section class="report" id="how">
-    <div class="wrap">
-      <h2>What happens to a bug report</h2>
-      <p class="lede">Dana’s calendar went blank, so they told the chat in your app. This is the whole trip.</p>
-      <div class="form">
-        <div class="top"><span>Bug report</span><span>No. 482</span></div>
-        <div class="note"><h3>Dana says what’s wrong</h3><p>In your app, in their own words.</p></div>
-        <div class="field"><div><b>What’s wrong</b><p>The calendar goes blank after I change my time zone.</p></div></div>
-        <div class="note"><h3>Wicket adds the details</h3><p>It attaches the page, the app version and recent console errors, so nobody has to ask for them.</p></div>
-        <div class="field"><div><b>Filled in for Dana</b><table><tr><th scope="row">Page</th><td><code>/calendar?view=week</code></td></tr><tr><th scope="row">Version</th><td><code>2.3.1</code></td></tr><tr><th scope="row">Console</th><td><code class="err">TypeError: tz is undefined</code></td></tr></table></div></div>
-        <div class="note"><h3>The assistant checks your docs</h3><p>If they cover it, Dana gets the answer and a link to the exact section. This one is a bug, so it goes on to your team.</p></div>
-        <div class="field"><div><b>Docs checked</b><p>Calendar › Change your time zone</p></div></div>
-        <div class="note"><h3>Your team gets one ticket</h3><p>Three people already reported this, so Dana joins their ticket in Linear or GitHub Issues instead of starting a new one.</p></div>
-        <div class="field"><div><b>Filed as</b><p>ATL-482, reported by 4 people</p></div></div>
-        <div class="note"><h3>Everyone hears it’s fixed</h3><p>Close the ticket and all four get a message in their chat, or an email if they’ve left. Ideas you plan or turn down work the same way.</p></div>
-        <div class="field"><div><b>Sent to all four</b><p class="by">Good news: the calendar fix is out in 2.4. Thanks for reporting it!</p></div><span class="stamp" id="stamp">Fixed</span></div>
-        <div class="tear" aria-hidden="true"></div>
-      </div>
-      <div class="now"><a class="btn btn-g" href="#start">Run the demo yourself</a><p>It runs on your computer and needs no keys or accounts.</p></div>
-    </div>
-  </section>
+<section class="proof"><div class="w"><span class="ball happy fc" style="--c:#ef3e2c"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 66C42 58 32 62 28 70 38 74 47 73 50 69 53 73 62 74 72 70 68 62 58 58 50 66z" fill="#1b1340"/></svg></span><div><p class="big"><a href="https://www.escapedirector.com">Escape Director</a> runs its support on Wicket</p><p>They make software for escape room owners and Game Masters, who ask for help right inside the app.</p></div></div></section>
 
-  <section class="sec" id="features">
-    <div class="wrap">
-      <h2>Works with what you have</h2>
-      <p class="lede">Keep the docs, inbox and tracker your team already uses.</p>
-      <dl class="spec">
-        <div><dt>Docs</dt><dd><strong>Any GitHub repo of Markdown</strong>, including GitBook, Docusaurus and Mintlify, or any docs site with a sitemap. It re-reads them on a schedule.</dd></div>
-        <div><dt>Team inbox</dt><dd><strong>Discord</strong>, where each chat is a private post, and a <strong>built-in dashboard</strong>. Reply from either one. People who’ve left get your reply by email.</dd></div>
-        <div><dt>Tickets</dt><dd><strong>Linear</strong> or <strong>GitHub Issues</strong>. When you turn one down, start a comment with <strong>Reply:</strong> and Wicket passes on your reason.</dd></div>
-        <div><dt>Handoffs</dt><dd>A person takes over when someone asks for one, is frustrated, or the docs don’t cover it. A thumbs down on an answer offers one too.</dd></div>
-        <div><dt>Signed-in users</dt><dd>Your backend signs a short token, so plans and budgets follow the real person. With <strong>app tools</strong>, the assistant can look up their own data through your API.</dd></div>
-        <div><dt>Anonymous visitors</dt><dd>A Cloudflare Turnstile check before the first answer, or skip the assistant and send them to your team.</dd></div>
-      </dl>
-    </div>
-  </section>
+<section class="easy" id="easy"><div class="w g">
+  <div><h2>The easy ones answer themselves</h2>
+    <p class="lede">Wicket reads your docs and replies with a link to the exact section. If they don’t cover it, it says so and gets a person.</p>
+    <div class="asks" role="group" aria-label="Pick a question"><button type="button" aria-pressed="true"><span class="ball" style="--c:#ff8b2b"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 7C24-10 34-18 38-4 40-22 54-24 54-5 62-20 74-12 66 6z" fill="#1b1340"/></svg></span><span class="bub">How do I export a PDF?</span></button><button type="button" aria-pressed="false"><span class="ball" style="--c:#8ed11f"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M3 52C-3-14 103-14 97 52" fill="none" stroke="#1b1340" stroke-width="7"/><rect x="-6" y="38" width="16" height="30" rx="8" fill="#1b1340"/><rect x="90" y="38" width="16" height="30" rx="8" fill="#1b1340"/></svg></span><span class="bub">Why are my times wrong?</span></button><button type="button" aria-pressed="false"><span class="ball" style="--c:#1b9be0"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 30C14 0 80 0 86 28L118 33C119 40 112 41 104 40L10 38z" fill="#1b1340"/></svg></span><span class="bub">Can my coworker see this?</span></button></div></div>
+  <div class="ans"><div class="rep" aria-live="polite"><p><span id="at">Open the project, then choose File, Export, PDF. You can pick which pages to include.</span><b id="al">Export a project</b></p><span class="ball happy" style="--c:#4f46e5"><span class="eyes"><i></i><i></i></span></span></div>
+    <div class="doc"><div class="url">docs.yourapp.com</div><div class="sec on"><h3>Export a project</h3><p>Open the project and choose File, Export, then PDF, PNG or CSV. For a PDF, pick the pages you want first.</p></div><div class="sec"><h3>Change your time zone</h3><p>Times follow the zone in Settings, Region. Changing it updates your calendar and reminders.</p></div><div class="sec"><h3>Share with your team</h3><p>Press Share on any project and add people by email. Choose Can view or Can edit for each one.</p></div></div></div>
+</div></section>
 
-  <section class="fares" id="cost">
-    <div class="wrap">
-      <h2>What it costs</h2>
-      <p class="lede">Wicket is free. You pay for the server it runs on, and for AI only if you turn it on.</p>
-      <dl>
-        <div><dt>Wicket</dt><dd class="p">$0</dd><dd class="d">MIT licensed. Use it, change it and ship it.</dd></div>
-        <div><dt>Each teammate</dt><dd class="p">$0</dd><dd class="d">There are no seats or plans.</dd></div>
-        <div><dt>Hosting</dt><dd class="p w">Your server</dd><dd class="d">One Node process and one SQLite file, on Railway or anywhere that runs Node.</dd></div>
-        <div><dt>AI answers</dt><dd class="p w">Your cap</dd><dd class="d">Set a monthly budget per person and a limit for everyone. Leave AI off and every chat goes to your team.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap pair">
-      <div>
-        <h2>Make it match your app</h2>
-        <p class="lede">Set the color, corners and font, in light or dark. You can also hide the chat button and open Wicket from your own.</p>
-        <div class="ctl">
-          <div><span id="l-c">Color</span><div class="sw" id="sw" role="group" aria-labelledby="l-c">
-            <button style="--c:#4f46e5" aria-pressed="true" aria-label="Indigo"></button><button style="--c:#1d64d8" aria-pressed="false" aria-label="Blue"></button><button style="--c:#c8281c" aria-pressed="false" aria-label="Red"></button><button style="--c:#27272f" aria-pressed="false" aria-label="Black"></button><button style="--c:#b8430b" aria-pressed="false" aria-label="Orange"></button><button style="--c:#0f766e" aria-pressed="false" aria-label="Teal"></button></div></div>
-          <div><span id="l-m">Mode</span><div class="seg" id="mode" role="group" aria-labelledby="l-m"><button aria-pressed="true">Light</button><button aria-pressed="false">Dark</button></div></div>
-          <div><span><label for="radius">Corners</label></span><input type="range" id="radius" name="radius" min="4" max="30" value="22"></div>
-        </div>
-      </div>
-      <div class="stage" id="stage" aria-hidden="true">
-        <div class="mw" id="mw">
-          <div class="mw-h"><span class="ball"><span class="skin"></span><span class="eyes"><i></i><i></i></span></span><div><b>Your app’s support</b><small>We’re here to help</small></div></div>
-          <div class="mw-b"><p class="y">Can I change the colors?</p><p class="z">Yes. Pick any color, and the text on it adjusts so it stays readable.</p></div>
-          <div class="mw-i">Write a message…<i><svg width="18" height="18"><use href="#i-send"/></svg></i></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="mcp">
-    <div class="wrap pair">
-      <div>
-        <h2>Report a bug from Claude Code</h2>
-        <p class="lede">Wicket is also an MCP server. From Claude Code, Cursor or any MCP client, people can search your docs, file a bug or idea, and check on it later.</p>
-        <a class="link" href="https://github.com/Stixels/wicket#mcp-server">How to connect it</a>
-      </div>
-      <div class="term"><pre translate="no"><span class="t-key">&gt;</span> Export on the reports page does nothing.
-  Can you report it?
-
-<span class="t-fn">⏺</span> yourapp · file_report
-  <span class="t-com">Might be the same: APP-212
-  "Export fails on the reports page"</span>
-
-<span class="t-fn">⏺</span> yourapp · file_report <span class="t-com">(duplicate_of: APP-212)</span>
-  <span class="t-ok">Added to APP-212. You'll hear back when it's fixed.</span></pre></div>
-    </div>
-  </section>
-
-  <section class="sec" id="start">
-    <div class="wrap">
-      <h2>Set it up</h2>
-      <p class="lede">Run the server, point it at your docs, and add a script tag to your app. The demo runs without any keys.</p>
-      <div class="setup">
-        <div class="bar">
-          <div class="itabs" role="tablist" aria-label="Setup examples">
-            <button role="tab" aria-selected="true" aria-controls="snippet" data-k="run">Run it</button>
-            <button role="tab" aria-selected="false" aria-controls="snippet" data-k="html">Add to your app</button>
-            <button role="tab" aria-selected="false" aria-controls="snippet" data-k="token">Signed-in users</button>
-            <button role="tab" aria-selected="false" aria-controls="snippet" data-k="yaml">Profiles</button>
-            <button role="tab" aria-selected="false" aria-controls="snippet" data-k="mcp">MCP</button>
-          </div>
-          <button id="copy"><svg width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg><span aria-live="polite">Copy</span></button>
-        </div>
-        <pre id="snippet" role="tabpanel" aria-label="Setup example" tabindex="0" translate="no"><span class="t-com"># Try it with a scripted assistant, no keys needed</span>
-<span class="t-fn">git</span> clone https://github.com/Stixels/wicket.git
-<span class="t-fn">cd</span> wicket
-<span class="t-fn">npm</span> install
-<span class="t-fn">npm</span> run demo        <span class="t-com"># open http://localhost:4317</span>
-
-<span class="t-com"># Then deploy it anywhere that runs Node, like Railway</span></pre>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="faq">
-    <div class="wrap pair faq">
-      <h2>Questions people ask</h2>
-      <div>
-        <details open><summary>Is Wicket free?</summary><p>Yes. It’s open source under the MIT license and you host it yourself. There’s no hosted version or paid support right now; it’s provided as is. Issues and pull requests are welcome on <a href="https://github.com/Stixels/wicket">GitHub</a>.</p></details>
-        <details><summary>Do I have to pay for AI?</summary><p>No. Without an AI key, Wicket is a plain support chat: every conversation goes straight to your team. When you turn the assistant on, you can give each person or account a monthly budget and a total cap, and anonymous visitors can skip the assistant entirely.</p></details>
-        <details><summary>Where does my team answer?</summary><p>In the built-in dashboard at <code>/admin</code>, or in Discord, where each conversation becomes its own private post. Replies show up in the person’s chat right away, and by email if they’ve left.</p></details>
-        <details><summary>Which docs can it read?</summary><p>Any GitHub repo of Markdown (GitBook Git Sync, Docusaurus, Mintlify and similar), or any hosted docs site through its sitemap. It re-indexes on a schedule and links the exact section in each answer.</p></details>
-        <details><summary>How does it know which issues to update?</summary><p>When the assistant files a report, it checks your tracker for the same problem first and adds the person to that ticket if it exists. Wicket then checks the tracker every 15 minutes and messages reporters when a ticket is fixed, planned or turned down. Linear and GitHub Issues work today.</p></details>
-        <details><summary>Can people use it from Claude Code or Cursor?</summary><p>Yes. Wicket is also an MCP server: set <code>MCP=true</code> and people connect Claude Code, Claude Desktop, Cursor or any MCP client with a token from your app. They can search your docs, file bugs and feature requests, and see where their reports stand. Reports follow the same rules, duplicate check and limits as the chat.</p></details>
-        <details><summary>Can it see my users’ data?</summary><p>Only if you let it. App tools are endpoints on your own backend, called with the person’s signed token, so your code decides what they can see on every call.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="end">
-    <div class="wrap">
-      <div class="c">
-        <h2>Open a window in your app</h2>
-        <div class="ctas">
-          <a class="btn btn-b" href="#start">Set it up</a>
-          <a class="btn btn-l" href="https://github.com/Stixels/wicket"><svg aria-hidden="true"><use href="#i-gh"/></svg>View on GitHub</a>
-        </div>
-      </div>
-      <div class="clerk" aria-hidden="true"><span class="ball"><span class="skin"></span><span class="eyes"><i></i><i></i></span></span></div>
-    </div>
-    <div class="counter"></div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <nav aria-label="Footer"><a href="#how">How it works</a><a href="#features">Features</a><a href="#start">Set it up</a><a href="#faq">FAQ</a><a href="https://github.com/Stixels/wicket">GitHub</a></nav>
-    <span>Open source under the MIT license</span>
+<section class="both" id="both"><div class="w">
+  <h2>They ask in your app. <br>You answer from Discord.</h2>
+  <p class="lede">There’s no new inbox to keep an eye on. Reply where your team already talks, and it lands in their chat, or in their email if they’ve left.</p>
+  <div class="two wait" id="two">
+    <div><h3>What Dana sees</h3>
+      <div class="scr chat"><header><span class="av" id="wav">P</span><div><b id="wn">Priya</b><small id="ws">Your team</small></div></header>
+        <div class="log"><p class="u">I was charged twice this month.</p><p>Sorry about that, Dana. I’ve asked someone from the team to look at your bill. They’ll reply right here.</p><small>Assistant</small>
+        <small class="sys late">Priya joined the conversation</small><p class="late">Hi Dana, you’re right, that was our mistake. I’ve refunded the second charge.</p><small class="late">Priya</small><p class="u late">That was fast, thank you!</p></div>
+        <div class="comp">Write a message…<i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></svg></i></div></div></div>
+    <div><h3>What your team sees</h3>
+      <div class="scr dc"><div class="t">Dana Reyes: I was charged twice this month.</div><div class="b">
+        <div class="card" style="--k:#5865f2"><b>Dana Reyes (in the app)</b>I was charged twice this month.</div>
+        <div class="card" style="--k:#8b8f98"><b>Assistant</b>Sorry about that, Dana. I’ve asked someone from the team to look at your bill. They’ll reply right here.</div>
+        <div>🙋 <b>Needs a person:</b> Dana was charged twice and wants the second charge refunded.</div>
+        <div class="msg late"><span class="av">P</span><b>Priya</b><span>Hi Dana, you’re right, that was our mistake. I’ve refunded the second charge.</span></div>
+        <div class="card late" style="--k:#5865f2"><b>Dana Reyes (in the app)</b>That was fast, thank you!</div></div>
+        <div class="reply"><span id="draft">Hi Dana, you’re right, that was our mistake. I’ve refunded the second charge.</span><button class="push" id="send" type="button">Send reply</button></div></div></div>
   </div>
-</footer>
+</div></section>
 
+<section class="bag"><div class="w">
+  <h2>They say it’s broken. <br>You get the rest.</h2>
+  <p class="lede">Every report arrives packed with what your team would have asked for, so nobody has to go back and forth.</p>
+  <div class="bagrow">
+    <div class="who shade"><span class="ball" style="--c:#ff8b2b"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 7C24-10 34-18 38-4 40-22 54-24 54-5 62-20 74-12 66 6z" fill="#1b1340"/></svg></span><div class="bub">My calendar went blank.</div></div>
+    <div class="case"><dl>
+      <div class="tag"><dt>Where they were</dt><dd>/calendar?view=week</dd></div>
+      <div class="tag"><dt>App version</dt><dd>2.3.1</dd></div>
+      <div class="tag"><dt>What they did</dt><dd>Changed the time zone, then opened Calendar</dd></div>
+      <div class="tag"><dt>The error</dt><dd>TypeError: tz is undefined</dd></div></dl></div>
+  </div>
+</div></section>
+
+<section class="fix open" id="fix"><div class="w">
+  <h2>Fix it once, tell everyone</h2>
+  <p class="lede">People who hit the same bug share one ticket. Close it in Linear or GitHub, and each of them gets a message. You don’t have to remember who asked.</p>
+  <div class="tk"><div><h3>The calendar goes blank</h3><p>Reported by Dana and 3 others after changing their time zone. The error and the steps are attached.</p></div>
+    <div class="stub"><span class="stamp" id="stamp">Fixed</span><button class="push" id="fixit" type="button">Mark it fixed</button></div></div>
+  <div class="four" aria-hidden="true">
+      <div class="shade" style="font-size:158px"><span class="ball happy" style="--c:#12a06a"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M9 31C13 2 87 2 91 31z" fill="#ef3e2c"/><rect x="4" y="25" width="92" height="13" rx="6.500" fill="#fff"/><circle cx="50" cy="3" r="8" fill="#fff"/></svg></span><span class="bub">It works!</span></div>
+      <div class="shade" style="font-size:126px"><span class="ball happy dk fc" style="--c:#ffffff"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#1b1340" stroke-width="4.5"><circle cx="36" cy="50" r="12.5"/><circle cx="64" cy="50" r="12.5"/><path d="M48.500 50h3"/></g></svg></span><span class="bub">Thank you!</span></div>
+      <div class="shade" style="font-size:170px"><span class="ball happy" style="--c:#1b9be0"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 30C14 0 80 0 86 28L118 33C119 40 112 41 104 40L10 38z" fill="#1b1340"/></svg></span><span class="bub">You remembered!</span></div>
+      <div class="shade" style="font-size:140px"><span class="ball happy" style="--c:#ffc62b"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M3 52C-3-14 103-14 97 52" fill="none" stroke="#1b1340" stroke-width="7"/><rect x="-6" y="38" width="16" height="30" rx="8" fill="#1b1340"/><rect x="90" y="38" width="16" height="30" rx="8" fill="#1b1340"/></svg></span><span class="bub">Nice one!</span></div>
+  </div>
+</div></section>
+
+<section class="fits"><div class="w">
+  <h2>It fits what you already use</h2>
+  <p class="lede">Keep your docs, your tools and your habits. Wicket plugs into them.</p>
+  <dl class="post">
+    <div class="sg" style="--b:#ffc62b"><dt>Your docs</dt><dd>Any GitHub repo of Markdown, including GitBook, Docusaurus and Mintlify, or any docs site with a sitemap.</dd></div><div class="sg" style="--b:#bfe4ff"><dt>Your team chat</dt><dd>Discord, where each conversation is a private post. There’s a built-in dashboard too, and email for people who’ve left.</dd></div><div class="sg" style="--b:#ffa3c7"><dt>Your tracker</dt><dd>Linear or GitHub Issues. Wicket looks for the same problem before it files a new ticket.</dd></div><div class="sg" style="--b:#86e3ae"><dt>Your accounts</dt><dd>Your backend signs a short token, so Wicket knows who’s asking and which plan they’re on.</dd></div><div class="ground"></div>
+  </dl>
+</div></section>
+
+<section class="term"><div class="w g">
+  <div><h2>Even from the terminal</h2><p class="lede">Wicket is also an MCP server. Developers can search your docs, report a bug and check on it from Claude Code or Cursor, without leaving their work.</p><div class="ctas"><a class="btn" style="background:#fff;color:var(--ink)" href="https://github.com/Stixels/wicket#mcp-server">How to connect it</a></div></div>
+  <div class="tty"><span class="ball" style="--c:#8ed11f"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M3 52C-3-14 103-14 97 52" fill="none" stroke="#1b1340" stroke-width="7"/><rect x="-6" y="38" width="16" height="30" rx="8" fill="#1b1340"/><rect x="90" y="38" width="16" height="30" rx="8" fill="#1b1340"/></svg></span><pre>&gt; Export on the reports page does nothing. Can you report it?
+
+<b>⏺ yourapp: file_report</b>
+<i>  Might be the same as APP-212</i>
+
+Added to APP-212. You’ll hear back when it’s fixed.</pre></div>
+</div></section>
+
+<section class="paint"><div class="w g">
+  <div><h2>Paint it to match</h2><p class="lede">Your color, your corners, light or dark. People see your app’s support, not somebody else’s widget.</p>
+    <div class="ctl">
+      <div><span id="lc">Color</span><div class="sw" role="group" aria-labelledby="lc"><button type="button" style="--c:#4f46e5" data-c="#4f46e5" aria-label="Indigo" aria-pressed="true"></button><button type="button" style="--c:#d5301f" data-c="#d5301f" aria-label="Red" aria-pressed="false"></button><button type="button" style="--c:#d6286f" data-c="#d6286f" aria-label="Pink" aria-pressed="false"></button><button type="button" style="--c:#0b7d78" data-c="#0b7d78" aria-label="Teal" aria-pressed="false"></button><button type="button" style="--c:#ffc62b" data-c="#ffc62b" aria-label="Yellow" aria-pressed="false"></button><button type="button" style="--c:#1b1340" data-c="#1b1340" aria-label="Black" aria-pressed="false"></button></div></div>
+      <div><span id="lm">Mode</span><div class="seg" id="mode" role="group" aria-labelledby="lm"><button type="button" aria-pressed="true">Light</button><button type="button" aria-pressed="false">Dark</button></div></div>
+      <div><span id="lr">Corners</span><div class="seg" id="corn" role="group" aria-labelledby="lr"><button type="button" data-r="4" aria-pressed="false">Square</button><button type="button" data-r="20" aria-pressed="true">Round</button><button type="button" data-r="28" aria-pressed="false">Extra round</button></div></div>
+    </div></div>
+  <div class="stall" id="stall"><div class="awn"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="in"><div class="chat" id="pc"><header><span class="ball happy" style="--c:var(--a)"><span class="eyes"><i></i><i></i></span></span><div><b>Your app’s support</b><small>We’re here to help</small></div></header><div class="log"><p class="u">Can you match our brand?</p><p>Yes. Pick any color, and the text on it adjusts so it stays easy to read.</p><small>Assistant</small></div><div class="comp">Write a message…<i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></svg></i></div></div></div></div>
+</div></section>
+
+<section class="cost" id="cost"><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="w g">
+  <div><h2>No seats. <br>No plans. <br>No bill from us.</h2><p class="lede">Wicket is free and open source. You run it on your own server, so growing your team or your inbox doesn’t raise the price.</p><div class="ctas"><a class="btn" style="background:var(--sun);color:var(--ink)" href="#start">Set it up</a></div></div>
+  <ul class="menu"><li><b>Wicket</b><strong>$0</strong><span>MIT licensed. Use it, change it and ship it.</span></li><li><b>Each teammate</b><strong>$0</strong><span>Add everyone. Nobody has to share a login.</span></li><li><b>Each conversation</b><strong>$0</strong><span>We never see them, so we can’t count them.</span></li><li><b>Hosting</b><strong>Your server</strong><span>One Node process and one SQLite file.</span></li><li><b>AI answers</b><strong>Your cap</strong><span>Set a monthly budget for each person and for everyone. Or leave AI off.</span></li></ul>
+</div></section>
+
+<section class="start" id="start"><div class="w">
+  <h2>Open your own kiosk</h2>
+  <p class="lede">Try the demo first. When you like it, add your docs and one script tag.</p>
+  <div class="g"><div class="steps" role="tablist" aria-label="Setup steps" aria-orientation="vertical"><button type="button" role="tab" id="t0" aria-controls="code" aria-selected="true"><b>Try it</b>See it answer, file and reply on your own computer.</button><button type="button" role="tab" id="t1" aria-controls="code" aria-selected="false" tabindex=-1><b>Point it at your docs</b>A GitHub repo of Markdown, or your docs site.</button><button type="button" role="tab" id="t2" aria-controls="code" aria-selected="false" tabindex=-1><b>Add it to your app</b>One script tag, plus who’s signed in.</button><button type="button" role="tab" id="t3" aria-controls="code" aria-selected="false" tabindex=-1><b>Know who’s asking</b>Your backend signs a short token, so nobody can pose as someone else.</button><button type="button" role="tab" id="t4" aria-controls="code" aria-selected="false" tabindex=-1><b>Set the rules</b>Who gets the assistant, and how much it can spend.</button></div>
+    <div class="code" id="code" role="tabpanel" aria-labelledby="t0"><button class="copy" id="copy" type="button">Copy</button><pre tabindex="0"><span class="c"># No keys or accounts needed</span>
+git clone https://github.com/Stixels/wicket.git
+cd wicket
+npm install
+npm run demo
+
+<span class="c"># Then open http://localhost:4317</span></pre><pre hidden tabindex="0"><span class="c"># .env</span>
+DOCS_GITHUB_REPO=yourname/your-docs
+DOCS_BASE_URL=https://docs.yourapp.com
+
+<span class="c"># No repo? Use the site itself</span>
+<span class="c"># DOCS_URL=https://docs.yourapp.com</span>
+
+<span class="c"># Leave this empty to send every chat to your team</span>
+AI_GATEWAY_API_KEY=</pre><pre hidden tabindex="0">&lt;script src=<span class="s">"https://support.yourapp.com/widget.js"</span> defer&gt;&lt;/script&gt;
+&lt;script&gt;
+  window.addEventListener(<span class="s">"load"</span>, () =&gt;
+    Wicket.init({
+      user: { id: user.id, name: user.name, email: user.email },
+      context: { appVersion: APP_VERSION },
+      title: <span class="s">"Your App Support"</span>,
+      theme: { accentColor: <span class="s">"#4f46e5"</span> },
+    }),
+  );
+&lt;/script&gt;</pre><pre hidden tabindex="0"><span class="c">// On your backend, with the secret Wicket has</span>
+jwt.sign(
+  { sub: user.id, name: user.name, email: user.email, plan: user.plan },
+  process.env.WICKET_IDENTITY_SECRET,
+  { expiresIn: <span class="s">"5m"</span> },
+);
+
+<span class="c">// In your app: a fresh one goes with every message</span>
+Wicket.init({
+  userToken: () =&gt;
+    fetch(<span class="s">"/api/wicket-token"</span>).then((r) =&gt; r.json()).then((d) =&gt; d.token),
+});</pre><pre hidden tabindex="0"><span class="c"># config/wicket.yaml</span>
+profiles:
+  visitor:
+    ai: false          <span class="c"># straight to the team</span>
+    askEmail: true     <span class="c"># so they can hear back</span>
+  default:
+    budget: 3          <span class="c"># dollars per person, per month</span>
+rules:
+  - when: { signedIn: false }
+    profile: visitor
+budgets:
+  warnAt: 0.8
+  monthlyTotal: 20</pre></div></div>
+</div></section>
+
+<section class="faq" id="faq"><div class="w">
+  <h2>Questions from the line</h2>
+  <div class="q">
+    <details open><summary><span class="ball" style="--c:#ff8b2b"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 7C24-10 34-18 38-4 40-22 54-24 54-5 62-20 74-12 66 6z" fill="#1b1340"/></svg></span><span class="bub">Is it really free?</span></summary><div class="an"><p>Yes. Wicket is open source under the MIT license, and you host it yourself. You pay for your own server, and for AI if you turn it on. There’s no paid support right now; it’s provided as is.</p><span class="ball" style="--c:#4f46e5"><span class="eyes"><i></i><i></i></span></span></div></details><details><summary><span class="ball" style="--c:#12a06a"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M9 31C13 2 87 2 91 31z" fill="#ef3e2c"/><rect x="4" y="25" width="92" height="13" rx="6.500" fill="#fff"/><circle cx="50" cy="3" r="8" fill="#fff"/></svg></span><span class="bub">Do I have to use AI?</span></summary><div class="an"><p>No. Without an AI key, Wicket is a plain support chat and every conversation goes straight to your team. You can add the assistant later.</p><span class="ball" style="--c:#4f46e5"><span class="eyes"><i></i><i></i></span></span></div></details><details><summary><span class="ball dk fc" style="--c:#ffffff"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#1b1340" stroke-width="4.5"><circle cx="36" cy="50" r="12.5"/><circle cx="64" cy="50" r="12.5"/><path d="M48.500 50h3"/></g></svg></span><span class="bub">What if the assistant can’t answer?</span></summary><div class="an"><p>A person takes over. That happens when someone asks for one, when they’re frustrated, or when your docs don’t cover the question. Your team gets a ping, and the assistant steps aside once they reply.</p><span class="ball" style="--c:#4f46e5"><span class="eyes"><i></i><i></i></span></span></div></details><details><summary><span class="ball" style="--c:#1b9be0"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 30C14 0 80 0 86 28L118 33C119 40 112 41 104 40L10 38z" fill="#1b1340"/></svg></span><span class="bub">How does it know a bug is fixed?</span></summary><div class="an"><p>It checks your tracker every 15 minutes. When a ticket is fixed, planned or turned down, everyone who reported it gets a message in their chat, or an email if they’ve left.</p><span class="ball" style="--c:#4f46e5"><span class="eyes"><i></i><i></i></span></span></div></details><details><summary><span class="ball" style="--c:#ff7fb0"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#ef3e2c"><path d="M50 4L24-10v27zM50 4L76-10v27z"/><circle cx="50" cy="4" r="6.500" fill="#fff"/></g></svg></span><span class="bub">Can it see my users’ data?</span></summary><div class="an"><p>Only if you let it. You can give the assistant tools that call your own backend with the person’s signed token, so your code decides what they can see every time.</p><span class="ball" style="--c:#4f46e5"><span class="eyes"><i></i><i></i></span></span></div></details><details><summary><span class="ball fc" style="--c:#ef3e2c"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 66C42 58 32 62 28 70 38 74 47 73 50 69 53 73 62 74 72 70 68 62 58 58 50 66z" fill="#1b1340"/></svg></span><span class="bub">What if I don’t use Discord?</span></summary><div class="an"><p>Your team can answer everything from the built-in dashboard instead.</p><span class="ball" style="--c:#4f46e5"><span class="eyes"><i></i><i></i></span></span></div></details>
+  </div>
+</div></section>
+
+<section class="end" id="end"><div class="w"><h2>Your users are already in line</h2><p class="lede" style="max-width:21em">Give them a window to walk up to.</p><div class="ctas"><a class="btn" href="#start">Set it up</a><a class="btn o" href="https://github.com/Stixels/wicket"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>View on GitHub</a></div></div>
+  <div class="st" role="group" aria-label="People waiting at a closed kiosk"><div class="p shade" data-s="126" style="font-size:126px;left:690px"><span class="ball" style="--c:#12a06a"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 7C24-10 34-18 38-4 40-22 54-24 54-5 62-20 74-12 66 6z" fill="#1b1340"/></svg></span></div><div class="p shade" data-s="104" style="font-size:104px;left:566px"><span class="ball dk" style="--c:#ffffff"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#ef3e2c"><path d="M50 4L24-10v27zM50 4L76-10v27z"/><circle cx="50" cy="4" r="6.500" fill="#fff"/></g></svg></span></div><div class="p shade" data-s="146" style="font-size:146px;left:400px"><span class="ball fc" style="--c:#1b9be0"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#1b1340" stroke-width="4.5"><circle cx="36" cy="50" r="12.5"/><circle cx="64" cy="50" r="12.5"/><path d="M48.500 50h3"/></g></svg></span></div><div class="p shade" data-s="112" style="font-size:112px;left:270px"><span class="ball" style="--c:#ff7fb0"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27-26h46v30H27z" fill="#1b1340"/><rect x="27" y="-6" width="46" height="8" fill="#ef3e2c"/><rect x="14" y="2" width="72" height="8" rx="4" fill="#1b1340"/></svg></span></div><div class="p shade" data-s="134" style="font-size:134px;left:116px"><span class="ball" style="--c:#ff8b2b"><span class="eyes"><i></i><i></i></span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M9 31C13 2 87 2 91 31z" fill="#ef3e2c"/><rect x="4" y="25" width="92" height="13" rx="6.500" fill="#fff"/><circle cx="50" cy="3" r="8" fill="#fff"/></svg></span></div><div class="kiosk">
+        <div class="board" id="eb"><strong>Back in a minute</strong><span>or as soon as you set it up</span></div><div class="awn"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="body"></div><div class="hole"><div class="shut"></div><div class="ck"><span class="ball clerk" style="--c:#4f46e5"><span class="eyes"><i></i><i></i></span></span></div></div><div class="ledge"></div><button class="push" id="openup" type="button">Open up</button>
+      </div></div>
+</section>
+</main>
+<footer><div class="w"><a class="logo" href="#top" translate="no"><span class="ball" style="--c:#4f46e5"><span class="eyes"><i></i><i></i></span></span>Wicket</a><a href="https://github.com/Stixels/wicket">GitHub</a><a href="https://github.com/Stixels/wicket#readme">Read the docs</a><a href="https://github.com/Stixels/wicket/issues">Report a problem</a><span>Free and open source, MIT licensed</span></div></footer>
 <script>
 (function () {
-  document.documentElement.classList.add("js");
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var press = function (all, on) { all.forEach(function (b) { b.setAttribute("aria-pressed", b === on ? "true" : "false"); }); };
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 
-  // ---------- The windows ----------
-  // Nothing plays by itself: opening a window plays its conversation.
-  var wins = $$(".win"), signs = $$(".sign"), inside = $("#in");
-  var log = $("#log"), comp = $("#comp"), ctext = $("#ctext"), clerk = $("#clerk"), run = 0;
-  var icon = function (id, w) { return '<svg width="' + (w || 15) + '" height="' + (w || 15) + '"><use href="#i-' + id + '"/></svg>'; };
-  var face = function (c) { clerk.className = "clerk" + (c ? " " + c : ""); };
-
-  function wait(ms, id) {
-    return new Promise(function (res, rej) { setTimeout(function () { id === run ? res() : rej("stop"); }, reduce ? Math.min(ms, 40) : ms); });
-  }
-  function add(cls, html) { var d = document.createElement("div"); d.className = cls + " new"; d.innerHTML = html; log.appendChild(d); return d; }
-  function idle() { comp.classList.remove("on"); ctext.textContent = "Write a message…"; }
-  async function ask(text, id) {
-    comp.classList.add("on");
-    for (var i = reduce ? text.length : 2; i <= text.length; i += 2) { ctext.textContent = text.slice(0, i); await wait(34, id); }
-    ctext.textContent = text;
-    await wait(260, id);
-    idle(); add("m u", text);
-  }
-  // The clerk ducks below the counter to look it up, then comes back with the answer.
-  async function look(ms, id) {
-    await wait(300, id);
-    face("away");
-    var d = add("m a dots", "<i></i><i></i><i></i>");
-    await wait(ms, id); face(""); await wait(240, id); d.remove();
-  }
-  function say(html) { add("who", "Assistant"); add("m a", html); }
-  function ticket(ic, title, sub) { return add("tk", '<span class="ic">' + icon(ic) + "</span><b>" + title + "</b><span>" + sub + "</span>"); }
-  function move(t, cls, sub) { t.className = "tk " + cls; $(".ic", t).innerHTML = icon("check"); t.lastChild.textContent = sub; }
-
-  var scenes = [
-    async function (id) {
-      await ask("How do I export a project as a PDF?", id);
-      await look(1000, id);
-      say('Open the project, then choose <b>File › Export › PDF</b>. You can pick which pages to include.<span class="src">' + icon("doc", 14) + "Exporting projects › PDF</span>");
-      await wait(1100, id);
-      await ask("Perfect, thanks!", id);
-      face("happy");
-    },
-    async function (id) {
-      await ask("I was charged twice this month.", id);
-      await look(1000, id);
-      say("Sorry about that. Billing needs a person, so I’ve passed this to the team with your account details.");
-      await wait(1100, id);
-      add("sys", "Sam joined the chat");
-      await wait(1000, id);
-      add("who", "Sam from support");
-      add("m s", "Hi Dana, I’ve refunded the duplicate charge. It’ll show in 3 to 5 days.");
-      face("happy");
-    },
-    async function (id) {
-      await ask("The calendar goes blank after I change my time zone.", id);
-      await look(1100, id);
-      say("Thanks, that’s a bug. I’ve logged it with your app version and the error on this page.");
-      await wait(500, id);
-      var t = ticket("bug", "Calendar goes blank", "You’ll hear when it’s fixed");
-      await wait(1600, id);
-      add("sys", "Two days later");
-      await wait(700, id);
-      move(t, "done", "Fixed in version 2.4");
-      await wait(500, id);
-      say("Good news: the calendar fix is out in 2.4. Thanks for reporting it!");
-      face("happy");
-    },
-    async function (id) {
-      await ask("Could the editor have a dark mode?", id);
-      await look(1000, id);
-      say("41 people have asked for this too, so I’ve added you to that request.");
-      await wait(500, id);
-      var t = ticket("bulb", "Dark mode in the editor", "We’ll tell you what we decide");
-      await wait(1600, id);
-      add("sys", "Next week");
-      await wait(700, id);
-      move(t, "plan", "Planned");
-      await wait(500, id);
-      say("The team has planned dark mode. I’ll tell you when it ships.");
-      face("happy");
-    }
+  // The line: press "Next, please" and the person at the window leaves with what they came for.
+  var S = [
+    ["How do I export a PDF?", "Answered from your docs", "with a link to the exact section", "Guide"],
+    ["I was charged twice.", "Passed to a person", "who replies from Discord", "Refunded"],
+    ["My calendar went blank.", "Filed as a bug", "with the page, version and error", "No. 482"],
+    ["Could it have a dark mode?", "Logged as an idea", "they’ll hear if you plan it", "Idea"],
   ];
-  function open(i) {
-    var id = ++run;
-    wins.forEach(function (w, k) { w.classList.toggle("open", k === i); w.classList.remove("first"); });
-    press(signs, signs[i]);
-    wins[i].appendChild(inside);
-    log.innerHTML = ""; idle(); face("away");
-    wait(420, id).then(function () { face(""); return wait(420, id); }).then(function () { return scenes[i](id); }).catch(function () {});
+  var line = $$("#st .p:not(.out)"), out = $$("#st .p.out"), n = 0, busy = false, say = $("#say"), board = $("#board");
+  function at(e, x) { e.style.transform = "translateX(" + (x - e.dataset.s / 2) + "px)"; }
+  function place(list, x, dir, gap, first) {
+    list.forEach(function (e, i) { at(e, x); if (list[i + 1]) x += dir * ((+e.dataset.s + +list[i + 1].dataset.s) / 2 + (i ? gap : first)); });
   }
-  signs.forEach(function (b, i) { b.addEventListener("click", function () { open(i); }); });
+  function lay() { place(line, 578, -1, 14, 34); place(out, 1150, 1, 18, 18); }
+  function still(list, fn) { list.forEach(function (e) { e.style.transition = "none"; }); fn(); void document.body.offsetWidth; list.forEach(function (e) { e.style.transition = ""; }); }
+  function sign(b, a, c) { b.children[0].textContent = a; b.children[1].textContent = c; }
+  function ask() { say.textContent = S[n][0]; say.classList.remove("no"); }
+  function answer() { sign(board, S[n][1], S[n][2]); line[0].classList.add("happy"); $("em", line[0]).textContent = S[n][3]; }
+  still(line.concat(out), function () { lay(); ask(); answer(); });
+  $("#next").addEventListener("click", function () {
+    if (busy) return;
+    busy = true; say.classList.add("no");
+    var gone = line.shift(); gone.classList.add("out", "hop"); out.unshift(gone);
+    n = (n + 1) % S.length; sign(board, "Next, please", "\u00a0");
+    line.forEach(function (e) { e.classList.add("hop"); }); lay();
+    setTimeout(function () {
+      $$("#st .hop").forEach(function (e) { e.classList.remove("hop"); }); ask();
+      if (out.length > 5) { var back = out.pop(); still([back], function () { back.classList.remove("out", "happy"); line.push(back); lay(); }); }
+      setTimeout(function () { answer(); busy = false; }, 900);
+    }, 760);
+  });
 
-  // The clerks watch the pointer.
-  if (!reduce && window.matchMedia("(pointer: fine)").matches) {
-    var due = false, px = 0, py = 0, faces = $$(".clerk");
-    window.addEventListener("pointermove", function (e) {
-      px = e.clientX; py = e.clientY;
-      if (due) return; due = true;
-      requestAnimationFrame(function () {
-        due = false;
-        faces.map(function (f) { return f.getBoundingClientRect(); }).forEach(function (r, i) {
-          if (r.bottom < 0 || r.top > window.innerHeight) return;
-          var dx = px - r.left - r.width / 2, dy = py - r.top - r.height / 2, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
-          faces[i].style.setProperty("--ex", (dx / d * k * .15).toFixed(3) + "em"); faces[i].style.setProperty("--ey", (dy / d * k * .1).toFixed(3) + "em");
-        });
-      });
-    }, { passive: true });
+  // Pick a question, and see the part of the docs it was answered from.
+  var A = ["Open the project, then choose File, Export, PDF. You can pick which pages to include.", "Your account might be set to another time zone. You can change it under Settings, Region.", "Yes, once you invite them. Press Share on the project and choose Can view."], asks = $$(".asks button"), secs = $$(".doc .sec");
+  asks.forEach(function (b, i) { b.addEventListener("click", function () {
+    asks.forEach(function (x, k) { x.setAttribute("aria-pressed", k === i ? "true" : "false"); secs[k].classList.toggle("on", k === i); });
+    $("#at").textContent = A[i]; $("#al").textContent = $("h3", secs[i]).textContent;
+  }); });
+
+  // Reply as Priya, and it shows up in Dana's chat.
+  var two = $("#two"), wav = $("#wav"), wn = $("#wn"), ws = $("#ws"), send = $("#send"), draft = $("#draft"), text = draft.textContent;
+  function sent(on) {
+    two.classList.toggle("wait", !on); wav.textContent = on ? "P" : "Y"; wn.textContent = on ? "Priya" : "Your app’s support"; ws.textContent = on ? "Your team" : "Someone from the team will reply";
+    draft.textContent = on ? "Dana has your reply." : text; send.textContent = on ? "Start again" : "Send reply";
   }
+  sent(false); send.addEventListener("click", function () { sent(two.classList.contains("wait")); });
 
-  // ---------- The stamp lands once, when you reach the end of the form ----------
-  var mark = $("#stamp");
-  var seen = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { mark.classList.add("hit"); seen.disconnect(); } }, { rootMargin: "0px 0px -18% 0px" });
-  seen.observe(mark.parentElement);
+  var fix = $("#fix");
+  $("#fixit").addEventListener("click", function () { fix.classList.remove("open"); fix.classList.add("cheer"); });
 
-  // ---------- Theming ----------
-  var mw = $("#mw"), sws = $$("#sw button"), modes = $$("#mode button");
-  sws.forEach(function (b) { b.addEventListener("click", function () { press(sws, b); $("#stage").style.setProperty("--a", b.style.getPropertyValue("--c")); }); });
-  modes.forEach(function (b, i) { b.addEventListener("click", function () { press(modes, b); mw.classList.toggle("night", i === 1); }); });
-  $("#radius").addEventListener("input", function (e) { mw.style.setProperty("--r", e.target.value + "px"); });
+  var end = $("#end"), eb = $("#eb"), up = $("#openup");
+  up.addEventListener("click", function () {
+    var on = end.classList.toggle("up"); up.textContent = on ? "Close up" : "Open up";
+    sign(eb, on ? "Open" : "Back in a minute", on ? "who’s first?" : "or as soon as you set it up");
+    $$(".p", end).forEach(function (e) { e.classList.toggle("happy", on); });
+  });
 
-  // ---------- Install snippets ----------
-  var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
-  var snippets = {
-    run: '# Try it with a scripted assistant, no keys needed\ngit clone https://github.com/Stixels/wicket.git\ncd wicket\nnpm install\nnpm run demo        # open http://localhost:4317\n\n# Then deploy it anywhere that runs Node, like Railway', 
-    html: '<script src="https://support.yourapp.com/widget.js" defer><\/script>\n<script>\n  window.addEventListener("load", () =>\n    Wicket.init({\n      user: { id: user.id, name: user.name, email: user.email },\n      context: { appVersion: APP_VERSION },\n      title: "Your App Support",\n      theme: { accentColor: "#4f46e5" },\n    }),\n  );\n<\/script>',
-    token: '// Your backend signs a short-lived token with the secret Wicket has\njwt.sign(\n  { sub: user.id, name: user.name, email: user.email, plan: user.plan },\n  process.env.WICKET_IDENTITY_SECRET,\n  { expiresIn: "5m" },\n);\n\n// The widget asks for a fresh one with every message\nWicket.init({\n  userToken: () => fetch("/api/wicket-token").then((r) => r.json()).then((d) => d.token),\n});',
-    mcp: '# Set MCP=true, then connect Claude Code with a user token from your app\nclaude mcp add --transport http yourapp https://support.yourapp.com/mcp \\\n  --header "Authorization: Bearer $TOKEN"\n\n# Tools: search_docs, read_doc, file_report, ticket_status',
-    yaml: '# config/wicket.yaml\nprofiles:\n  visitor:\n    ai: false          # straight to the team\n    askEmail: true     # so they can hear back\n  default:\n    budget: 3          # dollars per person, per month\nrules:\n  - when: { signedIn: false }\n    profile: visitor\nbudgets:\n  warnAt: 0.8\n  monthlyTotal: 20'
-  };
-  function hl(k, s) {
-    s = esc(s);
-    if (k === "run") return s.replace(/(#.*)$/gm, '<span class="t-com">$1</span>').replace(/^(git|cd|npm)\b/gm, '<span class="t-fn">$1</span>');
-    if (k === "mcp") return s.replace(/("[^"\n]*")/g, '<span class="t-str">$1</span>').replace(/(#.*)$/gm, '<span class="t-com">$1</span>').replace(/^(claude mcp add)\b/gm, '<span class="t-fn">$1</span>');
-    if (k === "yaml") return s.replace(/(#.*)$/gm, '<span class="t-com">$1</span>').replace(/^(\s*-?\s*)([a-zA-Z]+):/gm, '$1<span class="t-key">$2</span>:');
-    return s
-      .replace(/^(\s*\/\/.*)$/gm, '<span class="t-com">$1</span>')
-      .replace(/(&quot;|")([^"\n]*)"/g, '<span class="t-str">"$2"</span>')
-      .replace(/(&lt;\/?script)/g, '<span class="t-tag">$1</span>')
-      .replace(/\b(init|sign|fetch|addEventListener)\(/g, '<span class="t-fn">$1</span>(');
+  // The clerk keeps an eye on you.
+  var clerk = $("#st .clerk"), hero = $("#top");
+  hero.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var r = clerk.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.max(Math.hypot(x, y), 120);
+    clerk.style.setProperty("--ex", (x / d) * 0.15 + "em"); clerk.style.setProperty("--ey", (y / d) * 0.12 + "em");
+  });
+  hero.addEventListener("pointerleave", function () { clerk.style.removeProperty("--ex"); clerk.style.removeProperty("--ey"); });
+
+  // Paint it to match.
+  var stall = $("#stall"), chat = $("#pc");
+  function pick(all, b) { all.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); }
+  function lum(h) { return [1, 3, 5].reduce(function (t, i, k) { var v = parseInt(h.substr(i, 2), 16) / 255; return t + [0.2126, 0.7152, 0.0722][k] * (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); }, 0); }
+  $$(".sw button").forEach(function (b, i, all) { b.addEventListener("click", function () { pick(all, b); stall.style.setProperty("--a", b.dataset.c); chat.style.setProperty("--a", b.dataset.c); chat.style.setProperty("--at", lum(b.dataset.c) > 0.3 ? "#1b1340" : "#fff"); }); });
+  $$("#mode button").forEach(function (b, i, all) { b.addEventListener("click", function () { pick(all, b); chat.classList.toggle("dark", i === 1); }); });
+  $$("#corn button").forEach(function (b, i, all) { b.addEventListener("click", function () { pick(all, b); chat.style.setProperty("--r", b.dataset.r + "px"); stall.style.setProperty("--r", b.dataset.r + "px"); }); });
+
+  // Setup steps.
+  var tabs = $$(".steps button"), pres = $$("#code pre"), copy = $("#copy"), cur = 0;
+  function show(i, focus) {
+    cur = i; tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i ? "true" : "false"); t.tabIndex = k === i ? 0 : -1; pres[k].hidden = k !== i; });
+    $("#code").setAttribute("aria-labelledby", "t" + i); if (focus) tabs[i].focus();
   }
-  var snip = $("#snippet"), key = "run";
-  function show(k) {
-    key = k; snip.innerHTML = hl(k, snippets[k]);
-    $$(".itabs button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.k === k ? "true" : "false"); });
-  }
-  $$(".itabs button").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.k); }); });
-  show("run");
-  $("#copy").addEventListener("click", function () {
-    var label = $("#copy span");
-    var done = function () { label.textContent = "Copied"; setTimeout(function () { label.textContent = "Copy"; }, 1600); };
-    if (navigator.clipboard) navigator.clipboard.writeText(snippets[key]).then(done, function () {}); else done();
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(i); });
+    t.addEventListener("keydown", function (e) { var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show((cur + d + tabs.length) % tabs.length, true); } });
+  });
+  copy.addEventListener("click", function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(pres[cur].textContent).then(function () { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy"; }, 1600); }, function () {});
   });
 })();
 </script>
